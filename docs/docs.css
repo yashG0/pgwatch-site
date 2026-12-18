@@ -205,12 +205,55 @@
     font-weight: 700;
     font-size: 14px;
 }
-@media (max-width: 560px) {
+@media (max-width: 640px) {
     .doc-page {
         width: calc(100% - 32px);
+        padding: 32px 0 48px;
+    }
+    .doc-page h1 {
+        font-size: 1.9rem;
+    }
+    .doc-lede {
+        font-size: 1rem;
     }
     .shortcut-row {
         flex-direction: column;
         align-items: flex-start;
+    }
+    .topic-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-inline: -16px;
+        padding: 0 16px 4px;
+        scrollbar-width: none;
+    }
+    .topic-nav::-webkit-scrollbar {
+        display: none;
+    }
+    .topic-nav a {
+        white-space: nowrap;
+        padding: 10px 16px;
+        min-height: 44px;
+    }
+    .help-card,
+    .shortcut-row {
+        padding: 16px;
+    }
+    .help-card ul {
+        padding-left: 18px;
+    }
+    .help-card pre {
+        font-size: 12.5px;
+    }
+    .doc-section {
+        margin-top: 32px;
+    }
+    .doc-footer-callout {
+        padding: 18px;
+    }
+    .doc-footer-callout .button {
+        width: 100%;
+        justify-content: center;
+        min-height: 46px;
     }
 }

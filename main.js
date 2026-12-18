@@ -212,5 +212,36 @@ $$("[data-copy]").forEach((b) =>
   }),
 );
 
+/* Share / send to desktop */
+$$("[data-share]").forEach((b) =>
+  b.addEventListener("click", async () => {
+    const data = { title: document.title, url: location.origin + "/" };
+    try {
+      if (navigator.share) {
+        await navigator.share(data);
+        return;
+      }
+    } catch (e) {
+      if (e.name === "AbortError") return;
+    }
+    try {
+      await navigator.clipboard.writeText(data.url);
+      say("Link copied");
+    } catch {
+      say(data.url);
+    }
+  }),
+);
+
+/* Close mobile menu on outside tap */
+document.addEventListener("click", (e) => {
+  if (
+    links?.classList.contains("is-open") &&
+    !links.contains(e.target) &&
+    !menuBtn.contains(e.target)
+  )
+    setMenu(false);
+});
+
 const y = $("#year");
 if (y) y.textContent = new Date().getFullYear();

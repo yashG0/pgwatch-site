@@ -2,7 +2,20 @@
 <html lang="en">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <meta
+            name="theme-color"
+            content="#ebebed"
+            media="(prefers-color-scheme: light)"
+        />
+        <meta
+            name="theme-color"
+            content="#2e2e32"
+            media="(prefers-color-scheme: dark)"
+        />
         <script>
             (function () {
                 try {
@@ -333,6 +346,24 @@
                             fetchpriority="high"
                         />
                     </figure>
+                    <p class="swipe-hint">
+                        Swipe the screenshot to explore &rarr;
+                    </p>
+                    <div
+                        class="mobile-only"
+                        style="margin-top: 6px; padding-bottom: 36px"
+                    >
+                        <button class="btn btn-flat" type="button" data-share>
+                            <svg
+                                class="icon"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <use href="#icon-external-link"></use>
+                            </svg>
+                            Send this page to your Linux PC
+                        </button>
+                    </div>
                 </div>
             </section>
 
@@ -551,6 +582,7 @@
                             loading="lazy"
                         />
                     </div>
+                    <p class="swipe-hint">Swipe the screenshot sideways</p>
                     <p class="gallery-caption" aria-live="polite">
                         <strong id="gallery-title">SQL editor, dark</strong
                         ><span id="gallery-desc"
