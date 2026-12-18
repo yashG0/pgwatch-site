@@ -1,0 +1,38 @@
+/* Documentation pages — shares tokens from ../styles.css */
+.doc-page{width:min(760px,calc(100% - 48px));margin:0 auto;padding:56px 0 72px}
+.doc-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;padding:2px 12px;border-radius:99px;background:var(--accent-tint);color:var(--accent-color);font-size:13px;font-weight:700}
+.doc-page h1{font-size:clamp(2rem,4.5vw,2.8rem);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.doc-lede{margin-top:12px;color:var(--dim);font-size:1.1rem}
+.doc-callout,.doc-warning{margin-top:24px;padding:14px 18px;border-radius:var(--r);border:1px solid var(--border);background:var(--card-bg)}
+.doc-callout{border-left:4px solid var(--accent-bg)}
+.doc-warning{border-left:4px solid #e5a50a;margin-top:16px}
+.doc-callout strong,.doc-warning strong{display:block;margin-bottom:2px}
+.doc-callout p,.doc-warning p{color:var(--dim);font-size:15px}
+.topic-nav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+.topic-nav a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:99px;background:var(--shade);font-size:14px;font-weight:700}
+.topic-nav a:hover{background:var(--shade-hover)}
+.doc-section{margin-top:44px}
+.doc-section-heading>div{display:flex;align-items:center;gap:10px}
+.doc-section-heading .icon,.doc-index{display:none}
+.doc-section-heading p{margin:4px 0 0;color:var(--dim)}
+.doc-section h2{font-size:1.35rem;font-weight:800;margin-bottom:14px}
+.help-card,.shortcut-row{padding:18px 20px;border:1px solid var(--border);border-radius:var(--r);background:var(--card-bg)}
+.help-card+.help-card,.shortcut-row+.shortcut-row{margin-top:12px}
+.help-card h3,.shortcut-row h3{font-size:1.02rem;font-weight:700;margin-bottom:6px}
+.help-card p,.shortcut-row p,.doc-prose p{color:var(--dim);font-size:15.5px}
+.help-card p+p,.doc-prose p+p{margin-top:10px}
+.help-card ul{margin:10px 0;padding-left:20px;color:var(--dim);font-size:15.5px}
+.help-card li+li{margin-top:4px}
+.help-card code,.doc-prose code{padding:1px 6px;border-radius:6px;background:var(--shade);font-size:.88em}
+.help-card pre{margin:12px 0 0;padding:14px 16px;border-radius:10px;background:#1d1d20;color:#ebebed;font-size:13.5px;line-height:1.7;overflow-x:auto}
+.help-card pre code{padding:0;background:none}
+.inline-link{display:inline-block;margin-top:10px;font-weight:700;color:var(--accent-color)}
+.inline-link:hover{text-decoration:underline}
+.shortcut-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.key-combo{display:flex;align-items:center;gap:6px;color:var(--dim);white-space:nowrap}
+.doc-footer-callout{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:56px;padding:24px;border-radius:var(--r);background:var(--accent-tint)}
+.doc-footer-callout .eyebrow{display:none}
+.doc-footer-callout h2{font-size:1.2rem;font-weight:800}
+.doc-footer-callout p{color:var(--dim);margin-top:4px;font-size:15px}
+.doc-footer-callout .button{display:inline-flex;align-items:center;min-height:34px;padding:0 16px;border-radius:99px;background:var(--accent-bg);color:var(--accent-fg);font-weight:700;font-size:14px}
+@media(max-width:560px){.doc-page{width:calc(100% - 32px)}.shortcut-row{flex-direction:column;align-items:flex-start}}
