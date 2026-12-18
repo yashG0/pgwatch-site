@@ -58,4 +58,3 @@ The site works on any static host. For GitHub Pages, publish this folder with a 
 - Icons are inline SVGs in the Lucide style (ISC licence).
 - The site uses system fonts only (Adwaita Sans, Cantarell, Inter or the system UI font). No font files or third-party scripts are loaded.
 - PgWatch is licensed under GPL-3.0-or-later. See the [main repository](https://github.com/yashG0/pgwatch).
-# pgwatch-site
