@@ -1,6 +1,6 @@
 # PgWatch website
 
-The project site for [PgWatch](https://github.com/yashG0/pgwatch), a native PostgreSQL workspace for GNOME.
+The project site for [PgWatch](https://github.com/yashG0/pgwatch), a native PostgreSQL workspace for Linux.
 
 It is a static site: plain HTML, CSS and a little JavaScript. There is no build step, framework or package manager. The design is inspired by GNOME's libadwaita (header bar, boxed lists, pill buttons, GNOME accent colours). It is a web implementation, not GTK running in the browser.
 

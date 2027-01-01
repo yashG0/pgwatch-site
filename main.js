@@ -140,52 +140,74 @@ if (menuBtn && links) {
   });
 }
 
-/* Scroll-spy for in-page nav and docs topic chips */
+/* Scroll-spy for top navbar in-page links (deterministic, zero flicker) */
 const navAnchors = $$('.nav-links > a[href^="#"]');
 if (navAnchors.length) {
-  navAnchors.forEach((a) =>
-    a.addEventListener("click", () => {
-      navAnchors.forEach((x) => x.removeAttribute("aria-current"));
-      a.setAttribute("aria-current", "location");
-    }),
+  const navSections = navAnchors
+    .map((a) => ({ a, el: $(a.getAttribute("href")) }))
+    .filter((item) => item.el);
+
+  const setActiveNav = (targetAnchor) => {
+    navAnchors.forEach((a) => {
+      if (a === targetAnchor) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+  };
+
+  let navTick = false;
+  const syncNavActive = () => {
+    navTick = false;
+    const y = window.scrollY;
+    const doc = document.documentElement;
+    if (y < 160) {
+      setActiveNav(null);
+      return;
+    }
+    if (window.innerHeight + y >= doc.scrollHeight - 40) {
+      setActiveNav(navSections[navSections.length - 1]?.a || null);
+      return;
+    }
+    let current = null;
+    for (const item of navSections) {
+      if (item.el.getBoundingClientRect().top <= 120) {
+        current = item.a;
+      }
+    }
+    setActiveNav(current);
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!navTick) {
+        navTick = true;
+        requestAnimationFrame(syncNavActive);
+      }
+    },
+    { passive: true },
   );
-  const hero = $(".hero");
-  if (hero && "IntersectionObserver" in window) {
-    new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          navAnchors.forEach((a) => a.removeAttribute("aria-current"));
-        }
-      },
-      { rootMargin: "-10% 0px -65% 0px" },
-    ).observe(hero);
-  }
+  window.addEventListener("hashchange", () => requestAnimationFrame(syncNavActive));
+  syncNavActive();
 }
 
-function observeNavLinks(anchors, activeFn) {
-  if (!anchors.length || !("IntersectionObserver" in window)) return;
+/* Scroll-spy for docs topic chips */
+const topicAnchors = $$('.topic-nav a[href^="#"]');
+if (topicAnchors.length && "IntersectionObserver" in window) {
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
-        anchors.forEach((a) =>
-          activeFn(a, a.getAttribute("href") === "#" + en.target.id),
+        topicAnchors.forEach((a) =>
+          a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id),
         );
       }),
     { rootMargin: "-15% 0px -70% 0px" },
   );
-  anchors.forEach((a) => {
+  topicAnchors.forEach((a) => {
     const s = $(a.getAttribute("href"));
     if (s) io.observe(s);
   });
 }
-observeNavLinks(navAnchors, (a, on) => {
-  if (on) a.setAttribute("aria-current", "location");
-  else a.removeAttribute("aria-current");
-});
-observeNavLinks($$('.topic-nav a[href^="#"]'), (a, on) =>
-  a.classList.toggle("is-active", on),
-);
 
 /* Download method tabs (#install: Flatpak / AppImage / Source) */
 const dlTabs = $$(".dl-tab");
