@@ -32,6 +32,11 @@
             })();
         </script>
         <title>PgWatch — A native PostgreSQL workspace for GNOME</title>
+        <link rel="canonical" href="https://pgwatch.yashgaurkar.me/" />
+        <meta
+            property="og:url"
+            content="https://pgwatch.yashgaurkar.me/"
+        />
         <meta
             name="description"
             content="PgWatch is a native PostgreSQL workspace for GNOME. Explore databases, write SQL, inspect query plans, monitor sessions and locks, and understand PostgreSQL performance."
@@ -140,6 +145,15 @@
                     />
                     <path d="m9 12 2 2 4-4" />
                 </symbol>
+                <symbol id="icon-play" viewBox="0 0 24 24">
+                    <polygon points="6 4 20 12 6 20 6 4" />
+                </symbol>
+                <symbol id="icon-maximize" viewBox="0 0 24 24">
+                    <polyline points="15 3 21 3 21 9" />
+                    <polyline points="9 21 3 21 3 15" />
+                    <line x1="21" y1="3" x2="14" y2="10" />
+                    <line x1="3" y1="21" x2="10" y2="14" />
+                </symbol>
             </defs>
         </svg>
 
@@ -158,7 +172,7 @@
                 </a>
                 <div class="nav-links" id="nav-links">
                     <a href="#features">Features</a>
-                    <a href="#screenshots">Screenshots</a>
+                    <a href="#screenshots">Tour</a>
                     <a href="#architecture">Architecture</a>
                     <a href="#install">Install</a>
                     <a href="docs/shortcuts.html">Shortcuts</a>
@@ -224,11 +238,11 @@
                             width="80"
                             height="80"
                         />
-                        <h1>A native PostgreSQL workspace for <em>Linux.</em></h1>
+                        <h1>Your PostgreSQL workspace, built for <em>GNOME.</em></h1>
                         <p class="lede">
-                            Explore databases, write SQL, inspect query plans,
-                            monitor sessions and locks, and understand PostgreSQL
-                            performance.
+                            Write SQL, browse schemas, inspect table structure,
+                            review EXPLAIN plans, and monitor live sessions from
+                            one focused native desktop window.
                         </p>
                         <div class="actions">
                             <a
@@ -242,7 +256,7 @@
                                 >
                                     <use href="#icon-download"></use>
                                 </svg>
-                                Get PgWatch
+                                Download PgWatch
                             </a>
                             <a
                                 class="btn btn-lg"
@@ -257,47 +271,29 @@
                                 >
                                     <use href="#icon-github"></use>
                                 </svg>
-                                View source
+                                View on GitHub
                             </a>
                         </div>
                         <p class="hero-meta">
-                            v1.3.4 &middot; Rust &middot; GTK 4 &amp; Libadwaita &middot; GPL-3.0-or-later
+                            v1.3.4 &middot; Linux x86_64 &middot; Flatpak &amp; AppImage &middot; GPL-3.0-or-later
                         </p>
                     </div>
 
-                    <figure class="window hero-media has-video">
-                        <video
-                            class="hero-video"
-                            data-demo-video
-                            autoplay
-                            loop
-                            muted
-                            playsinline
-                            preload="metadata"
-                            width="1330"
-                            height="870"
-                            poster="assets/ss/editor-dark.png"
-                            aria-label="PgWatch workflow demo: run query, inspect EXPLAIN plan, view Sessions and Locks"
-                        >
-                            <source src="assets/demo/pgwatch-demo.webm" type="video/webm" />
-                            <source src="assets/demo/pgwatch-demo.mp4" type="video/mp4" />
-                        </video>
+                    <figure class="window hero-media">
                         <img
                             class="shot-light"
-                            data-demo-fallback
                             src="assets/ss/editor-light.png"
-                            width="1330"
-                            height="870"
-                            alt="PgWatch SQL editor with query results, light appearance"
+                            width="1280"
+                            height="820"
+                            alt="PgWatch SQL editor executing a CTE query against pg_stat_user_tables in light appearance"
                             fetchpriority="high"
                         />
                         <img
                             class="shot-dark"
-                            data-demo-fallback
                             src="assets/ss/editor-dark.png"
-                            width="1330"
-                            height="870"
-                            alt="PgWatch SQL editor with query results, dark appearance"
+                            width="1280"
+                            height="820"
+                            alt="PgWatch SQL editor executing a CTE query against pg_stat_user_tables in dark appearance"
                             fetchpriority="high"
                         />
                     </figure>
@@ -319,136 +315,604 @@
                 </div>
             </section>
 
+            <section class="section alt" id="demo">
+                <div class="container">
+                    <div class="heading heading-center">
+                        <h2>Workflow in motion</h2>
+                        <p>
+                            An 11-second silent recording from PgWatch 1.3.4
+                            running against a local PostgreSQL instance.
+                        </p>
+                    </div>
+
+                    <div class="demo-shell">
+                        <div class="demo-frame">
+                            <video
+                                class="demo-video"
+                                id="demo-video"
+                                muted
+                                playsinline
+                                preload="metadata"
+                                width="1280"
+                                height="820"
+                                poster="assets/ss/editor-dark.png"
+                                aria-label="11-second silent PgWatch workflow demo"
+                            >
+                                <source
+                                    src="assets/demo/pgwatch-demo.webm"
+                                    type="video/webm"
+                                />
+                                <source
+                                    src="assets/demo/pgwatch-demo.mp4"
+                                    type="video/mp4"
+                                />
+                            </video>
+                            <button
+                                class="demo-play-btn"
+                                id="demo-play"
+                                type="button"
+                                aria-label="Play PgWatch workflow demonstration video (11 seconds, silent)"
+                            >
+                                <span class="demo-play-circle">
+                                    <svg
+                                        class="icon"
+                                        aria-hidden="true"
+                                        focusable="false"
+                                    >
+                                        <use href="#icon-play"></use>
+                                    </svg>
+                                    Play demo &middot; 0:11 (silent)
+                                </span>
+                            </button>
+                        </div>
+                        <div class="demo-meta-row">
+                            <span
+                                >No audio track &middot; WebM / MP4 &middot; Click play to stream</span
+                            >
+                            <a href="#screenshots" class="inline-link" style="margin-top:0">Browse static tour &darr;</a>
+                        </div>
+                        <details class="demo-transcript">
+                            <summary>Video transcript &amp; step sequence</summary>
+                            <ol>
+                                <li>
+                                    <strong>0:00 – 0:02:</strong> SQL Editor
+                                    displays a CTE query against
+                                    <code>pg_stat_user_tables</code> with syntax
+                                    highlighting and populated results grid.
+                                </li>
+                                <li>
+                                    <strong>0:02 – 0:05:</strong> Runs
+                                    <code>EXPLAIN ANALYZE</code> to show the
+                                    expandable plan tree, summary strip, and
+                                    per-node runtime percentage bars.
+                                </li>
+                                <li>
+                                    <strong>0:05 – 0:08:</strong> Switches to
+                                    <strong>Sessions &amp; Locks</strong> to
+                                    inspect live <code>pg_stat_activity</code>
+                                    rows on the read-only monitoring connection.
+                                </li>
+                                <li>
+                                    <strong>0:08 – 0:11:</strong> Opens
+                                    <strong>Performance</strong> to review
+                                    database size, connections, index counts,
+                                    and the index vs. sequential scan ratio bar.
+                                </li>
+                            </ol>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="screenshots">
+                <div class="container">
+                    <div class="heading">
+                        <h2>A focused IDE-style workspace</h2>
+                        <p>
+                            Move between SQL editing, schema inspection, query
+                            plans, sessions, performance, and history inside a
+                            single header bar and collapsible sidebar
+                            (<kbd>Ctrl</kbd>+<kbd>B</kbd>).
+                        </p>
+                    </div>
+
+                    <div class="workspace-strip">
+                        <div class="workspace-item">
+                            <h3>Left Activity Rail &amp; Explorer</h3>
+                            <p>
+                                Search schemas, tables, views, and materialized
+                                views, or collapse the sidebar completely for
+                                wider SQL editing. Sidebar state and width
+                                persist across restarts.
+                            </p>
+                        </div>
+                        <div class="workspace-item">
+                            <h3>Single compact header bar</h3>
+                            <p>
+                                Switch cleanly between SQL, Tables, Sessions,
+                                Performance, and History without nested
+                                toolbars competing for vertical space.
+                            </p>
+                        </div>
+                        <div class="workspace-item">
+                            <h3>Theme-native presentation</h3>
+                            <p>
+                                Every screenshot below switches automatically
+                                with the site's light and dark theme toggle.
+                                Click any image to inspect it at full size.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="tour-list">
+                        <!-- A. SQL Editor -->
+                        <article class="tour-row">
+                            <div class="tour-copy">
+                                <div class="tour-kicker">01 &middot; SQL Development</div>
+                                <h3>SQL editor and results grid</h3>
+                                <p>
+                                    Write multi-statement SQL in GtkSourceView 5
+                                    with PostgreSQL syntax highlighting,
+                                    schema/column autocomplete, formatting
+                                    (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>),
+                                    and error line markers.
+                                </p>
+                                <ul class="tour-points">
+                                    <li>
+                                        Run selection or buffer with
+                                        <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, or
+                                        statement at cursor with
+                                        <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd>.
+                                    </li>
+                                    <li>
+                                        Persistent session preserves
+                                        transactions, temporary tables, and
+                                        <code>SET</code> parameters.
+                                    </li>
+                                    <li>
+                                        Results distinguish SQL
+                                        <code>NULL</code> from empty strings,
+                                        with filtering, sorting, row inspection,
+                                        and CSV/TSV/JSON export.
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="tour-media">
+                                <button
+                                    class="tour-shot"
+                                    type="button"
+                                    data-lightbox
+                                    data-dark="assets/ss/editor-dark.png"
+                                    data-light="assets/ss/editor-light.png"
+                                    data-title="SQL Editor &amp; Results Grid"
+                                    data-alt="PgWatch SQL editor with syntax-highlighted CTE query and results grid"
+                                    aria-label="Open larger view of SQL Editor screenshot"
+                                >
+                                    <img
+                                        class="shot-dark"
+                                        src="assets/ss/editor-dark.png"
+                                        width="1280"
+                                        height="820"
+                                        alt="PgWatch SQL editor showing a CTE query against pg_stat_user_tables and 8 result rows in dark mode"
+                                        loading="lazy"
+                                    />
+                                    <img
+                                        class="shot-light"
+                                        src="assets/ss/editor-light.png"
+                                        width="1280"
+                                        height="820"
+                                        alt="PgWatch SQL editor showing a CTE query against pg_stat_user_tables and 8 result rows in light mode"
+                                        loading="lazy"
+                                    />
+                                    <span class="tour-zoom-hint" aria-hidden="true">
+                                        <svg class="icon"><use href="#icon-maximize"></use></svg>
+                                        Expand
+                                    </span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- B. Query Plan -->
+                        <article class="tour-row tour-row-rev">
+                            <div class="tour-copy">
+                                <div class="tour-kicker">02 &middot; Query Performance</div>
+                                <h3>Structured EXPLAIN ANALYZE plans</h3>
+                                <p>
+                                    Turn PostgreSQL JSON execution plans into an
+                                    expandable tree instead of squinting at
+                                    indented console text.
+                                </p>
+                                <ul class="tour-points">
+                                    <li>
+                                        Summary strip highlights execution time,
+                                        planning time, total rows, and plan node
+                                        count.
+                                    </li>
+                                    <li>
+                                        Percentage-of-runtime bars surface the
+                                        slowest scan, sort, or join node
+                                        immediately.
+                                    </li>
+                                    <li>
+                                        Runs on an isolated connection so an
+                                        open primary transaction stays
+                                        untouched.
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="tour-media">
+                                <button
+                                    class="tour-shot"
+                                    type="button"
+                                    data-lightbox
+                                    data-dark="assets/ss/explain-dark.png"
+                                    data-light="assets/ss/explain-light.png"
+                                    data-title="EXPLAIN ANALYZE Query Plan"
+                                    data-alt="PgWatch expandable EXPLAIN ANALYZE plan tree with runtime bars"
+                                    aria-label="Open larger view of Query Plan screenshot"
+                                >
+                                    <img
+                                        class="shot-dark"
+                                        src="assets/ss/explain-dark.png"
+                                        width="1280"
+                                        height="820"
+                                        alt="PgWatch EXPLAIN ANALYZE plan showing 12 nodes, summary strip, and node runtime bars in dark mode"
+                                        loading="lazy"
+                                    />
+                                    <img
+                                        class="shot-light"
+                                        src="assets/ss/explain-light.png"
+                                        width="1280"
+                                        height="820"
+                                        alt="PgWatch EXPLAIN ANALYZE plan showing 12 nodes, summary strip, and node runtime bars in light mode"
+                                        loading="lazy"
+                                    />
+                                    <span class="tour-zoom-hint" aria-hidden="true">
+                                        <svg class="icon"><use href="#icon-maximize"></use></svg>
+                                        Expand
+                                    </span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- C. Sessions & Locks -->
+                        <article class="tour-row">
+                            <div class="tour-copy">
+                                <div class="tour-kicker">03 &middot; Database Operations</div>
+                                <h3>Live sessions and locks</h3>
+                                <p>
+                                    Inspect active connections, wait events, and
+                                    blocking relationships from
+                                    <code>pg_stat_activity</code> and
+                                    <code>pg_blocking_pids()</code>.
+                                </p>
+                                <ul class="tour-points">
+                                    <li>
+                                        Dedicated read-only monitoring
+                                        connection independent of your SQL
+                                        editor session.
+                                    </li>
+                                    <li>
+                                        Auto-refresh only polls while the
+                                        Sessions view is visible, avoiding
+                                        unnecessary background load.
+                                    </li>
+                                    <li>
+                                        Sortable columns and a Session Inspector
+                                        dialog for longer queries and blocking
+                                        context.
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="tour-media">
+                                <button
+                                    class="tour-shot"
+                                    type="button"
+                                    data-lightbox
+                                    data-dark="assets/ss/sessions-dark.png"
+                                    data-light="assets/ss/sessions-light.png"
+                                    data-title="Sessions &amp; Locks"
+                                    data-alt="PgWatch Sessions and Locks monitoring table showing pg_stat_activity"
+                                    aria-label="Open larger view of Sessions and Locks screenshot"
+                                >
+                                    <img
+                                        class="shot-dark"
+                                        src="assets/ss/sessions-dark.png"
+                                        width="1280"
+                                        height="820"
+                                        alt="PgWatch Sessions and Locks table showing active PostgreSQL session in dark mode"
+                                        loading="lazy"
+                                    />
+                                    <img
+                                        class="shot-light"
+                                        src="assets/ss/sessions-light.png"
+                                        width="1280"
+                                        height="820"
+                                        alt="PgWatch Sessions and Locks table showing active PostgreSQL session in light mode"
+                                        loading="lazy"
+                                    />
+                                    <span class="tour-zoom-hint" aria-hidden="true">
+                                        <svg class="icon"><use href="#icon-maximize"></use></svg>
+                                        Expand
+                                    </span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- D. Performance -->
+                        <article class="tour-row tour-row-rev">
+                            <div class="tour-copy">
+                                <div class="tour-kicker">04 &middot; Diagnostics</div>
+                                <h3>Performance overview</h3>
+                                <p>
+                                    Check database size, table counts, visible
+                                    connections, active queries, long-running
+                                    transactions, and index scan ratios in one
+                                    aligned snapshot.
+                                </p>
+                                <ul class="tour-points">
+                                    <li>
+                                        Index vs. sequential table scan ratio
+                                        bar shows cumulative server statistics
+                                        with reset context.
+                                    </li>
+                                    <li>
+                                        Catalog row counts are clearly labeled
+                                        as estimates rather than exact scans.
+                                    </li>
+                                    <li>
+                                        Observations are presented as neutral
+                                        diagnostics, not automated advice.
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="tour-media">
+                                <button
+                                    class="tour-shot"
+                                    type="button"
+                                    data-lightbox
+                                    data-dark="assets/ss/performance-dark.png"
+                                    data-light="assets/ss/performance-light.png"
+                                    data-title="Performance Overview"
+                                    data-alt="PgWatch Performance overview cards and index vs sequential scan ratio bar"
+                                    aria-label="Open larger view of Performance screenshot"
+                                >
+                                    <img
+                                        class="shot-dark"
+                                        src="assets/ss/performance-dark.png"
+                                        width="1280"
+                                        height="820"
+                                        alt="PgWatch Performance overview displaying database size, connections, and scan ratio bar in dark mode"
+                                        loading="lazy"
+                                    />
+                                    <img
+                                        class="shot-light"
+                                        src="assets/ss/performance-light.png"
+                                        width="1280"
+                                        height="820"
+                                        alt="PgWatch Performance overview displaying database size, connections, and scan ratio bar in light mode"
+                                        loading="lazy"
+                                    />
+                                    <span class="tour-zoom-hint" aria-hidden="true">
+                                        <svg class="icon"><use href="#icon-maximize"></use></svg>
+                                        Expand
+                                    </span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- E. Connections & TLS -->
+                        <article class="tour-row">
+                            <div class="tour-copy">
+                                <div class="tour-kicker">05 &middot; Connectivity</div>
+                                <h3>Connection dialog &amp; TLS</h3>
+                                <p>
+                                    Configure host, port, database, TLS mode,
+                                    and optional session read-only mode with a
+                                    semantic status banner that keeps errors
+                                    readable.
+                                </p>
+                                <ul class="tour-points">
+                                    <li>
+                                        Test connections before switching, with
+                                        distinct idle, testing, passed,
+                                        cancelled, and failed states.
+                                    </li>
+                                    <li>
+                                        Raw PostgreSQL error text and SQLSTATE
+                                        sit inside a collapsible, selectable
+                                        monospace section.
+                                    </li>
+                                    <li>
+                                        Supports <code>Prefer</code>,
+                                        <code>Require</code>, and
+                                        <code>Disable</code> TLS modes plus
+                                        Secret Service keyring storage.
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="tour-media">
+                                <button
+                                    class="tour-shot"
+                                    type="button"
+                                    data-lightbox
+                                    data-dark="assets/ss/connect-dark.png"
+                                    data-light="assets/ss/connect-light.png"
+                                    data-title="Connections &amp; TLS"
+                                    data-alt="PgWatch connection dialog with status banner, server target, and password options"
+                                    aria-label="Open larger view of Connections and TLS screenshot"
+                                >
+                                    <img
+                                        class="shot-dark"
+                                        src="assets/ss/connect-dark.png"
+                                        width="1280"
+                                        height="820"
+                                        alt="PgWatch Connect to PostgreSQL dialog in dark mode"
+                                        loading="lazy"
+                                    />
+                                    <img
+                                        class="shot-light"
+                                        src="assets/ss/connect-light.png"
+                                        width="1280"
+                                        height="820"
+                                        alt="PgWatch Connect to PostgreSQL dialog in light mode"
+                                        loading="lazy"
+                                    />
+                                    <span class="tour-zoom-hint" aria-hidden="true">
+                                        <svg class="icon"><use href="#icon-maximize"></use></svg>
+                                        Expand
+                                    </span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
             <section class="section alt" id="features">
                 <div class="container">
                     <div class="heading">
-                        <h2>Everything for everyday PostgreSQL work</h2>
+                        <h2>Capabilities by workflow</h2>
                         <p>
-                            SQL development and operational insight in one
-                            focused window, without the weight of a full
-                            administration suite.
+                            Focused on everyday PostgreSQL development and
+                            inspection—without trying to replace a full
+                            enterprise administration suite.
                         </p>
                     </div>
-                    <div class="feature-grid">
-                        <article class="feature-item">
-                            <span class="feature-icon">
-                                <svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-code"></use>
-                                </svg>
-                            </span>
-                            <h3>SQL editor</h3>
-                            <p>
-                                Persistent sessions with transactions, temp
-                                tables and <code>SET</code> parameters. Run a
-                                selection with <kbd>Ctrl</kbd>+<kbd>Enter</kbd>
-                                and cancel while it runs.
-                            </p>
-                        </article>
-                        <article class="feature-item">
-                            <span class="feature-icon">
-                                <svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-database"></use>
-                                </svg>
-                            </span>
-                            <h3>Database explorer</h3>
-                            <p>
-                                Browse schemas, tables, views and materialized
-                                views. Inspect columns, keys, indexes and sizes,
-                                and preview 100 rows.
-                            </p>
-                        </article>
-                        <article class="feature-item">
-                            <span class="feature-icon">
-                                <svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-table"></use>
-                                </svg>
-                            </span>
-                            <h3>Results grid</h3>
-                            <p>
-                                A virtualized grid that distinguishes SQL
-                                <code>NULL</code> from empty text, formats
-                                JSONB, UUIDs and arrays, and copies rows.
-                            </p>
-                        </article>
-                        <article class="feature-item">
-                            <span class="feature-icon">
-                                <svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-activity"></use>
-                                </svg>
-                            </span>
-                            <h3>Sessions &amp; locks</h3>
-                            <p>
-                                Watch <code>pg_stat_activity</code>, wait events
-                                and blocking sessions on a dedicated read-only
-                                connection.
-                            </p>
-                        </article>
-                        <article class="feature-item">
-                            <span class="feature-icon">
-                                <svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-git-branch"></use>
-                                </svg>
-                            </span>
-                            <h3>Query plans</h3>
-                            <p>
-                                Turn EXPLAIN JSON into an expandable tree and
-                                compare estimated with actual rows and timing.
-                            </p>
-                        </article>
-                        <article class="feature-item">
-                            <span class="feature-icon">
-                                <svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-history"></use>
-                                </svg>
-                            </span>
-                            <h3>Query history</h3>
-                            <p>
-                                Search, reload and copy past queries. Recognized
-                                password literals are redacted before storage.
-                            </p>
-                        </article>
-                        <article class="feature-item">
-                            <span class="feature-icon">
-                                <svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-gauge"></use>
-                                </svg>
-                            </span>
-                            <h3>Performance insights</h3>
-                            <p>
-                                Cache hits, index usage and activity statistics,
-                                shown with context rather than as advice.
-                            </p>
-                        </article>
-                        <article class="feature-item">
-                            <span class="feature-icon">
+                    <div class="feature-categories">
+                        <div class="feature-group">
+                            <div class="feature-group-head">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg>
+                                <h3>SQL Development</h3>
+                            </div>
+                            <ul class="feature-list">
+                                <li>
+                                    <strong>GtkSourceView 5 editor</strong> —
+                                    Syntax highlighting, line numbers, find
+                                    &amp; replace, auto-bracket completion,
+                                    comment toggling, and SQL formatting.
+                                </li>
+                                <li>
+                                    <strong>Column &amp; alias autocomplete</strong> —
+                                    Suggestions populated from your connected
+                                    database's schemas, tables, and columns.
+                                </li>
+                                <li>
+                                    <strong>Flexible execution</strong> — Run
+                                    selection, full buffer, or statement at
+                                    cursor; cancel in-flight queries cleanly.
+                                </li>
+                                <li>
+                                    <strong>Result inspection</strong> —
+                                    Virtualized grid with live filter, sorting,
+                                    Row Inspector with JSON pretty-print, and
+                                    CSV/TSV/JSON export.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="feature-group">
+                            <div class="feature-group-head">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-database"></use></svg>
+                                <h3>Database Exploration</h3>
+                            </div>
+                            <ul class="feature-list">
+                                <li>
+                                    <strong>Database Explorer</strong> — Browse
+                                    schemas, tables, partitioned tables, views,
+                                    and materialized views with instant search.
+                                </li>
+                                <li>
+                                    <strong>Table Inspector</strong> — View
+                                    column names, data types, nullability,
+                                    defaults, constraints, and indexes.
+                                </li>
+                                <li>
+                                    <strong>Safe data previews</strong> —
+                                    One-click 100-row previews and explicit
+                                    opt-in exact row counts so large tables are
+                                    never scanned automatically.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="feature-group">
+                            <div class="feature-group-head">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-git-branch"></use></svg>
+                                <h3>Query Performance</h3>
+                            </div>
+                            <ul class="feature-list">
+                                <li>
+                                    <strong>EXPLAIN &amp; EXPLAIN ANALYZE</strong> —
+                                    Expandable JSON plan tree with estimated vs.
+                                    actual row counts, loops, and buffers.
+                                </li>
+                                <li>
+                                    <strong>Runtime bars &amp; summary</strong> —
+                                    Spot the slowest plan node immediately with
+                                    per-node timing percentages.
+                                </li>
+                                <li>
+                                    <strong>Performance overview</strong> —
+                                    Database size, visible connections, active
+                                    queries, index counts, and scan ratios with
+                                    stats-reset context.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="feature-group">
+                            <div class="feature-group-head">
+                                <svg class="icon" aria-hidden="true"><use href="#icon-activity"></use></svg>
+                                <h3>Database Operations</h3>
+                            </div>
+                            <ul class="feature-list">
+                                <li>
+                                    <strong>Sessions &amp; Locks</strong> —
+                                    Read-only monitoring of
+                                    <code>pg_stat_activity</code>, wait events,
+                                    and <code>pg_blocking_pids()</code>.
+                                </li>
+                                <li>
+                                    <strong>Query history</strong> —
+                                    Deduplicates repeated queries with run
+                                    counts, grouped under Day/Month/Year date
+                                    headings with search and status filters.
+                                </li>
+                                <li>
+                                    <strong>Connection management</strong> —
+                                    Cancellable connection testing,
+                                    <code>Prefer</code>/<code>Require</code>/<code>Disable</code>
+                                    TLS, optional session read-only mode, and
+                                    Secret Service password storage.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="safety">
+                <div class="container split split-center">
+                    <div>
+                        <h2>Security &amp; database safety</h2>
+                        <p>
+                            PgWatch connects directly to the PostgreSQL host you
+                            configure using <code>tokio-postgres</code> and
+                            <code>postgres-native-tls</code>. The application
+                            contains no HTTP client libraries, analytics, or
+                            external telemetry endpoints.
+                        </p>
+                        <p class="security-note">
+                            Flatpak permissions: network access (to reach
+                            PostgreSQL), Wayland/X11, IPC, GPU acceleration, and
+                            <code>org.freedesktop.secrets</code> for your system
+                            keyring.
+                        </p>
+                    </div>
+                    <ul class="boxed">
+                        <li class="row">
+                            <span class="row-icon">
                                 <svg
                                     class="icon"
                                     aria-hidden="true"
@@ -457,142 +921,16 @@
                                     <use href="#icon-lock"></use>
                                 </svg>
                             </span>
-                            <h3>Connections &amp; TLS</h3>
-                            <p>
-                                Test connections, pick Prefer, Require or
-                                Disable, and store passwords in the system
-                                keyring.
-                            </p>
-                        </article>
-                    </div>
-                    <p class="note">
-                        Performance observations are diagnostics, not guaranteed
-                        optimization advice. Statistics depend on workload,
-                        permissions and collection period.
-                    </p>
-                </div>
-            </section>
-
-            <section class="section" id="screenshots">
-                <div class="container">
-                    <div class="heading heading-center">
-                        <h2>Designed to feel at home</h2>
-                        <p>
-                            PgWatch follows light and dark appearance and your
-                            GNOME accent colour.
-                        </p>
-                    </div>
-                    <div class="toggle-wrap">
-                        <div
-                            class="toggle-group"
-                            role="tablist"
-                            aria-label="PgWatch workflow screenshots"
-                        >
-                            <!-- Drop-in asset naming: assets/ss/<slot>-dark.png & <slot>-light.png (or single <slot>.png) -->
-                            <button
-                                class="toggle"
-                                role="tab"
-                                aria-selected="true"
-                                data-slot="editor"
-                                data-dark="assets/ss/editor-dark.png"
-                                data-light="assets/ss/editor-light.png"
-                                data-title="SQL Editor"
-                                data-desc="Write multi-table SQL with syntax highlighting and inspect NULL, sizes, and statistics in a virtualized results grid."
-                                data-alt="PgWatch SQL Editor with populated query results grid"
-                            >
-                                SQL Editor
-                            </button>
-                            <button
-                                class="toggle"
-                                role="tab"
-                                aria-selected="false"
-                                tabindex="-1"
-                                data-slot="explain"
-                                data-dark="assets/ss/explain-dark.png"
-                                data-light="assets/ss/explain-light.png"
-                                data-title="Query Plan (EXPLAIN ANALYZE)"
-                                data-desc="Expandable plan tree comparing estimated vs. actual rows, loops, buffers, and per-node runtime bars."
-                                data-alt="PgWatch EXPLAIN ANALYZE query plan view"
-                            >
-                                Query Plan
-                            </button>
-                            <button
-                                class="toggle"
-                                role="tab"
-                                aria-selected="false"
-                                tabindex="-1"
-                                data-slot="sessions"
-                                data-dark="assets/ss/sessions-dark.png"
-                                data-light="assets/ss/sessions-light.png"
-                                data-title="Sessions &amp; Locks"
-                                data-desc="Live pg_stat_activity, wait events, and blocking session relationships on a read-only connection."
-                                data-alt="PgWatch Sessions and Locks monitoring view"
-                            >
-                                Sessions &amp; Locks
-                            </button>
-                            <button
-                                class="toggle"
-                                role="tab"
-                                aria-selected="false"
-                                tabindex="-1"
-                                data-slot="performance"
-                                data-dark="assets/ss/performance-dark.png"
-                                data-light="assets/ss/performance-light.png"
-                                data-title="Performance"
-                                data-desc="Database size, activity metrics, index counts, and index vs. sequential table scan ratios."
-                                data-alt="PgWatch Performance overview"
-                            >
-                                Performance
-                            </button>
-                            <button
-                                class="toggle"
-                                role="tab"
-                                aria-selected="false"
-                                tabindex="-1"
-                                data-slot="connect"
-                                data-dark="assets/ss/connect-dark.png"
-                                data-light="assets/ss/connect-light.png"
-                                data-title="Connections &amp; TLS"
-                                data-desc="Test profiles with Prefer, Require, or Disable TLS modes and store passwords in the system keyring."
-                                data-alt="PgWatch connection dialog with TLS and keyring options"
-                            >
-                                Connections &amp; TLS
-                            </button>
-                        </div>
-                    </div>
-                    <div class="gallery-frame" id="gallery-frame">
-                        <img
-                            id="gallery-image"
-                            src="assets/ss/editor-dark.png"
-                            width="1330"
-                            height="870"
-                            alt="PgWatch SQL Editor with populated query results grid"
-                            loading="lazy"
-                        />
-                    </div>
-                    <p class="swipe-hint">Swipe the screenshot sideways</p>
-                    <p class="gallery-caption" aria-live="polite">
-                        <strong id="gallery-title">SQL Editor</strong>
-                        <span id="gallery-desc">
-                            Write multi-table SQL with syntax highlighting and
-                            inspect NULL, timestamps, JSONB, and UUIDs in a
-                            virtualized results grid.
-                        </span>
-                    </p>
-                </div>
-            </section>
-
-            <section class="section alt" id="safety">
-                <div class="container split split-center">
-                    <div>
-                        <h2>Careful by design</h2>
-                        <p>
-                            Monitoring stays independent from your queries, and
-                            guardrails make risky operations harder to trigger
-                            by accident.
-                        </p>
-                    </div>
-                    <ul class="boxed">
+                            <div class="row-body">
+                                <strong>Local Secret Service keyring</strong>
+                                <small
+                                    >When Remember Password is enabled,
+                                    passwords are stored via the desktop keyring
+                                    (<code>oo7</code>)—normal settings writes
+                                    never store plaintext passwords.</small
+                                >
+                            </div>
+                        </li>
                         <li class="row">
                             <span class="row-icon">
                                 <svg
@@ -604,10 +942,11 @@
                                 </svg>
                             </span>
                             <div class="row-body">
-                                <strong>Read-only monitoring</strong>
+                                <strong>Separate read-only monitoring</strong>
                                 <small
-                                    >Sessions and locks never share your SQL
-                                    session.</small
+                                    >Sessions &amp; Locks uses its own
+                                    monitoring connection and pauses polling
+                                    when hidden.</small
                                 >
                             </div>
                         </li>
@@ -624,8 +963,8 @@
                             <div class="row-body">
                                 <strong>Isolated EXPLAIN ANALYZE</strong>
                                 <small
-                                    >Runs on its own connection, so your open
-                                    transaction is untouched.</small
+                                    >Runs on a separate connection so it cannot
+                                    alter an open primary transaction.</small
                                 >
                             </div>
                         </li>
@@ -642,8 +981,9 @@
                             <div class="row-body">
                                 <strong>SQL risk guard</strong>
                                 <small
-                                    >Statements are parsed so destructive SQL is
-                                    harder to run by accident.</small
+                                    >Statements are parsed with
+                                    <code>sqlparser</code> to flag destructive
+                                    or unparseable SQL before execution.</small
                                 >
                             </div>
                         </li>
@@ -660,26 +1000,9 @@
                             <div class="row-body">
                                 <strong>Password redaction</strong>
                                 <small
-                                    >Recognized password literals never reach
-                                    stored history.</small
-                                >
-                            </div>
-                        </li>
-                        <li class="row">
-                            <span class="row-icon">
-                                <svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-lock"></use>
-                                </svg>
-                            </span>
-                            <div class="row-body">
-                                <strong>System keyring</strong>
-                                <small
-                                    >Saved passwords live in the Secret Service,
-                                    not in settings.</small
+                                    >Recognized password literals are redacted
+                                    in query history, and connection errors use
+                                    word-bounded secret redaction.</small
                                 >
                             </div>
                         </li>
@@ -694,10 +1017,11 @@
                                 </svg>
                             </span>
                             <div class="row-body">
-                                <strong>Bounded results</strong>
+                                <strong>Bounded result retention</strong>
                                 <small
-                                    >Previews and fetches are capped, with clear
-                                    truncation feedback.</small
+                                    >Configurable row caps and explicit
+                                    truncation feedback prevent runaway memory
+                                    usage on large queries.</small
                                 >
                             </div>
                         </li>
@@ -705,7 +1029,7 @@
                 </div>
             </section>
 
-            <section class="section" id="architecture">
+            <section class="section alt" id="architecture">
                 <div class="container">
                     <div class="heading">
                         <h2>A Rust core under a native interface</h2>
@@ -1221,7 +1545,7 @@
                 </div>
             </section>
 
-            <section class="section alt" id="install">
+            <section class="section" id="install">
                 <div class="container">
                     <div class="heading heading-center">
                         <h2>Get PgWatch 1.3.4</h2>
@@ -1569,7 +1893,7 @@ flatpak run me.yashgaurkar.PgWatch</code
                 </div>
             </section>
 
-            <section class="cta">
+            <section class="cta section alt">
                 <div class="container">
                     <img
                         src="assets/logo/logo.svg"
@@ -1641,6 +1965,28 @@ flatpak run me.yashgaurkar.PgWatch</code
                 </div>
             </div>
         </footer>
+        <dialog
+            class="lightbox"
+            id="lightbox"
+            aria-labelledby="lightbox-title"
+        >
+            <div class="lightbox-bar">
+                <strong id="lightbox-title">Screenshot</strong>
+                <button
+                    class="btn btn-flat btn-circle"
+                    id="lightbox-close"
+                    type="button"
+                    aria-label="Close screenshot preview"
+                >
+                    <svg class="icon" aria-hidden="true" focusable="false">
+                        <use href="#icon-x"></use>
+                    </svg>
+                </button>
+            </div>
+            <div class="lightbox-body">
+                <img id="lightbox-image" alt="" />
+            </div>
+        </dialog>
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </body>
 </html>

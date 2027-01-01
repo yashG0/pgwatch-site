@@ -26,6 +26,16 @@ const dark = matchMedia("(prefers-color-scheme: dark)");
 let mode = modes.includes(store.get("pgwatch-theme"))
   ? store.get("pgwatch-theme")
   : "system";
+
+let activeLightboxSource = null;
+
+function resolveShotSrc(el) {
+  if (!el) return "";
+  return root.dataset.scheme === "dark"
+    ? el.dataset.dark || el.dataset.light || ""
+    : el.dataset.light || el.dataset.dark || "";
+}
+
 function applyTheme() {
   root.dataset.scheme =
     mode === "system" ? (dark.matches ? "dark" : "light") : mode;
@@ -38,71 +48,12 @@ function applyTheme() {
     $(".theme-toggle-icon", b).innerHTML =
       `<svg class="icon" aria-hidden="true"><use href="#icon-${icons[mode]}"></use></svg>`;
   });
-  const activeGalleryTab = $('.toggle[aria-selected="true"]');
-  if (activeGalleryTab) syncGalleryImage(activeGalleryTab);
-}
-
-/* Screenshot toggle group (theme-aware light/dark swap) */
-const tabs = $$(".toggle");
-const img = $("#gallery-image");
-function resolveTabImage(tab) {
-  const isDark = root.dataset.scheme === "dark";
-  if (isDark) return tab.dataset.dark || tab.dataset.light || tab.dataset.image;
-  return tab.dataset.light || tab.dataset.dark || tab.dataset.image;
-}
-function syncGalleryImage(tab) {
-  if (!img || !tab) return;
-  const nextSrc = resolveTabImage(tab);
-  if (nextSrc && img.getAttribute("src") !== nextSrc) {
-    img.src = nextSrc;
+  /* Sync open lightbox screenshot with active theme */
+  const lbImg = $("#lightbox-image");
+  if (activeLightboxSource && lbImg && $("#lightbox")?.open) {
+    const next = resolveShotSrc(activeLightboxSource);
+    if (next && lbImg.getAttribute("src") !== next) lbImg.src = next;
   }
-}
-function pick(tab, focus) {
-  tabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute("aria-selected", String(on));
-    t.tabIndex = on ? 0 : -1;
-  });
-  syncGalleryImage(tab);
-  img.alt = tab.dataset.alt;
-  $("#gallery-title").textContent = tab.dataset.title;
-  $("#gallery-desc").textContent = tab.dataset.desc;
-  $("#gallery-frame").classList.toggle("is-transparent", !!tab.dataset.flat);
-  if (focus) tab.focus();
-}
-tabs.forEach((t, i) => {
-  t.addEventListener("click", () => pick(t));
-  t.addEventListener("keydown", (e) => {
-    const k = {
-      ArrowRight: i + 1,
-      ArrowLeft: i - 1,
-      Home: 0,
-      End: tabs.length - 1,
-    }[e.key];
-    if (k === undefined) return;
-    e.preventDefault();
-    pick(tabs[(k + tabs.length) % tabs.length], true);
-  });
-});
-
-/* Optional silent looping hero demo clip with reduced-motion guard */
-const demoVideo = $("[data-demo-video]");
-if (demoVideo) {
-  const heroMedia = demoVideo.closest(".hero-media");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const syncDemoVideo = () => {
-    if (reducedMotion.matches) {
-      demoVideo.pause();
-      heroMedia?.classList.remove("has-video");
-    } else {
-      heroMedia?.classList.add("has-video");
-      demoVideo.play().catch(() => {
-        heroMedia?.classList.remove("has-video");
-      });
-    }
-  };
-  syncDemoVideo();
-  reducedMotion.addEventListener?.("change", syncDemoVideo);
 }
 
 applyTheme();
@@ -114,6 +65,53 @@ $$("[data-theme-toggle]").forEach((b) =>
   }),
 );
 dark.addEventListener?.("change", () => mode === "system" && applyTheme());
+
+/* Product demonstration video (click-to-play, keyboard accessible, no autoplay) */
+const demoVideo = $("#demo-video");
+const demoPlayBtn = $("#demo-play");
+if (demoVideo && demoPlayBtn) {
+  const startPlayback = () => {
+    demoPlayBtn.hidden = true;
+    demoVideo.controls = true;
+    demoVideo.play().catch(() => {
+      demoPlayBtn.hidden = false;
+      demoVideo.controls = false;
+    });
+    demoVideo.focus();
+  };
+  demoPlayBtn.addEventListener("click", startPlayback);
+  demoVideo.addEventListener("ended", () => {
+    demoVideo.controls = false;
+    demoPlayBtn.hidden = false;
+  });
+}
+
+/* Native screenshot lightbox dialog */
+const lightbox = $("#lightbox");
+const lbImg = $("#lightbox-image");
+const lbTitle = $("#lightbox-title");
+const lbClose = $("#lightbox-close");
+if (lightbox && lbImg && lbTitle && lbClose) {
+  $$("[data-lightbox]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      activeLightboxSource = btn;
+      lbImg.src = resolveShotSrc(btn);
+      lbImg.alt = btn.dataset.alt || btn.dataset.title || "PgWatch screenshot";
+      lbTitle.textContent = btn.dataset.title || "Screenshot";
+      if (typeof lightbox.showModal === "function") {
+        lightbox.showModal();
+      }
+    }),
+  );
+  lbClose.addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener("close", () => {
+    activeLightboxSource?.focus();
+    activeLightboxSource = null;
+  });
+}
 
 /* Mobile menu */
 const menuBtn = $(".menu-toggle"),
@@ -149,7 +147,9 @@ function observeNavLinks(anchors, activeFn) {
     (entries) =>
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
-        anchors.forEach((a) => activeFn(a, a.getAttribute("href") === "#" + en.target.id));
+        anchors.forEach((a) =>
+          activeFn(a, a.getAttribute("href") === "#" + en.target.id),
+        );
       }),
     { rootMargin: "-40% 0px -55% 0px" },
   );
