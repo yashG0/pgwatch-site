@@ -8,12 +8,12 @@
         />
         <meta
             name="theme-color"
-            content="#ebebed"
+            content="#f1f2f5"
             media="(prefers-color-scheme: light)"
         />
         <meta
             name="theme-color"
-            content="#2e2e32"
+            content="#25252a"
             media="(prefers-color-scheme: dark)"
         />
         <script>
@@ -116,45 +116,18 @@
                     <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
                     <path d="M3 3v5h5m4-1v5l3 2" />
                 </symbol>
-                <symbol id="icon-sparkles" viewBox="0 0 24 24">
-                    <path
-                        d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"
-                    />
-                    <path
-                        d="m19 14 1.2 2.8L23 18l-2.8 1.2L19 22l-1.2-2.8L15 18l2.8-1.2L19 14ZM5 2l.8 2.2L8 5l-2.2.8L5 8l-.8-2.2L2 5l2.2-.8L5 2Z"
-                    />
-                </symbol>
-                <symbol id="icon-keyboard" viewBox="0 0 24 24">
-                    <rect x="2" y="5" width="20" height="14" rx="2" />
-                    <path
-                        d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"
-                    />
-                </symbol>
                 <symbol id="icon-book-open" viewBox="0 0 24 24">
                     <path
                         d="M12 7v14m0-14C10 5 7 4 3 4v14c4 0 7 1 9 3m0-14c2-2 5-3 9-3v14c-4 0-7 1-9 3"
                     />
                 </symbol>
-                <symbol id="icon-circle-help" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3m.1 4h.01" />
-                </symbol>
                 <symbol id="icon-download" viewBox="0 0 24 24">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                     <path d="m7 10 5 5 5-5M12 15V3" />
                 </symbol>
-                <symbol id="icon-terminal" viewBox="0 0 24 24">
-                    <path d="m4 17 6-6-6-6m8 14h8" />
-                </symbol>
                 <symbol id="icon-lock" viewBox="0 0 24 24">
                     <rect x="3" y="11" width="18" height="11" rx="2" />
                     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                </symbol>
-                <symbol id="icon-arrow-up-right" viewBox="0 0 24 24">
-                    <path d="M7 17 17 7M7 7h10v10" />
-                </symbol>
-                <symbol id="icon-arrow-right" viewBox="0 0 24 24">
-                    <path d="M5 12h14m-7-7 7 7-7 7" />
                 </symbol>
                 <symbol id="icon-check" viewBox="0 0 24 24">
                     <path d="m5 12 4 4L19 6" />
@@ -178,30 +151,29 @@
                     />
                     <path d="m9 12 2 2 4-4" />
                 </symbol>
-                <symbol id="icon-layers" viewBox="0 0 24 24">
-                    <path d="m12 2 10 5-10 5L2 7z" />
-                    <path d="m2 12 10 5 10-5M2 17l10 5 10-5" />
-                </symbol>
             </defs>
         </svg>
+
         <a class="skip-link" href="#main">Skip to content</a>
+
         <header class="site-header" id="top">
             <nav class="nav container" aria-label="Main navigation">
-                <a class="brand" href="index.html" aria-label="PgWatch home"
-                    ><img
+                <a class="brand" href="index.html" aria-label="PgWatch home">
+                    <img
                         src="assets/logo/logo.svg"
                         alt=""
-                        width="30"
-                        height="30"
-                    /><span>PgWatch</span></a
-                >
+                        width="28"
+                        height="28"
+                    />
+                    <span>PgWatch</span>
+                </a>
                 <div class="nav-links" id="nav-links">
-                    <a href="#features">Features</a
-                    ><a href="#screenshots">Screenshots</a
-                    ><a href="#safety">Safety</a
-                    ><a href="#architecture">Architecture</a
-                    ><a href="#install">Install</a
-                    ><a href="docs/shortcuts.html">Docs</a>
+                    <a href="#features">Features</a>
+                    <a href="#screenshots">Screenshots</a>
+                    <a href="#architecture">Architecture</a>
+                    <a href="#install">Install</a>
+                    <a href="docs/shortcuts.html">Shortcuts</a>
+                    <a href="docs/troubleshooting.html">Troubleshooting</a>
                     <div class="nav-tools">
                         <div class="popover-wrap">
                             <button
@@ -236,14 +208,15 @@
                             aria-label="Theme: System"
                             title="Theme"
                         >
-                            <span class="theme-toggle-icon"
-                                ><svg
+                            <span class="theme-toggle-icon">
+                                <svg
                                     class="icon"
                                     aria-hidden="true"
                                     focusable="false"
                                 >
-                                    <use href="#icon-monitor"></use></svg
-                            ></span>
+                                    <use href="#icon-monitor"></use>
+                                </svg>
+                            </span>
                         </button>
                         <a
                             class="btn btn-suggested"
@@ -266,8 +239,9 @@
                         aria-hidden="true"
                         focusable="false"
                     >
-                        <use href="#icon-menu"></use></svg
-                    ><svg
+                        <use href="#icon-menu"></use>
+                    </svg>
+                    <svg
                         class="icon menu-close-icon"
                         aria-hidden="true"
                         focusable="false"
@@ -277,71 +251,93 @@
                 </button>
             </nav>
         </header>
+
         <main id="main">
             <section class="hero">
                 <div class="container">
-                    <img
-                        class="hero-icon"
-                        src="assets/logo/logo.svg"
-                        alt="PgWatch app icon"
-                        width="112"
-                        height="112"
-                    />
-                    <h1>A native PostgreSQL workspace for <em>Linux.</em></h1>
-                    <p class="lede">
-                        Explore databases, write SQL, inspect query plans,
-                        monitor sessions and locks, and understand PostgreSQL
-                        performance.
-                    </p>
-                    <div class="actions">
-                        <a
-                            class="btn btn-suggested btn-pill"
-                            href="https://github.com/yashG0/pgwatch/releases"
-                            target="_blank"
-                            rel="noreferrer"
-                            ><svg
-                                class="icon"
-                                aria-hidden="true"
-                                focusable="false"
+                    <div class="hero-copy">
+                        <img
+                            class="hero-icon"
+                            src="assets/logo/logo.svg"
+                            alt="PgWatch app icon"
+                            width="80"
+                            height="80"
+                        />
+                        <h1>A native PostgreSQL workspace for <em>Linux.</em></h1>
+                        <p class="lede">
+                            Explore databases, write SQL, inspect query plans,
+                            monitor sessions and locks, and understand PostgreSQL
+                            performance.
+                        </p>
+                        <div class="actions">
+                            <a
+                                class="btn btn-suggested btn-lg"
+                                href="https://github.com/yashG0/pgwatch/releases"
+                                target="_blank"
+                                rel="noreferrer"
                             >
-                                <use href="#icon-download"></use>
-                            </svg>
-                            Get PgWatch</a
-                        ><a
-                            class="btn btn-pill"
-                            href="https://github.com/yashG0/pgwatch"
-                            target="_blank"
-                            rel="noreferrer"
-                            ><svg
-                                class="icon"
-                                aria-hidden="true"
-                                focusable="false"
+                                <svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="#icon-download"></use>
+                                </svg>
+                                Get PgWatch
+                            </a>
+                            <a
+                                class="btn btn-lg"
+                                href="https://github.com/yashG0/pgwatch"
+                                target="_blank"
+                                rel="noreferrer"
                             >
-                                <use href="#icon-github"></use>
-                            </svg>
-                            View source</a
-                        >
+                                <svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="#icon-github"></use>
+                                </svg>
+                                View source
+                            </a>
+                        </div>
+                        <p class="hero-meta">
+                            v1.3.4 &middot; Rust &middot; GTK 4 &amp; Libadwaita &middot; GPL-3.0-or-later
+                        </p>
                     </div>
-                    <ul class="chips">
-                        <li class="chip chip-accent">v1.3.1</li>
-                        <li class="chip">Rust</li>
-                        <li class="chip">GTK 4</li>
-                        <li class="chip">Libadwaita</li>
-                        <li class="chip">GPL-3.0-or-later</li>
-                    </ul>
-                    <figure class="window" style="margin-bottom: 0">
+
+                    <figure class="window hero-media has-video">
+                        <video
+                            class="hero-video"
+                            data-demo-video
+                            autoplay
+                            loop
+                            muted
+                            playsinline
+                            preload="metadata"
+                            width="1330"
+                            height="870"
+                            poster="assets/ss/editor-dark.png"
+                            aria-label="PgWatch workflow demo: run query, inspect EXPLAIN plan, view Sessions and Locks"
+                        >
+                            <source src="assets/demo/pgwatch-demo.webm" type="video/webm" />
+                            <source src="assets/demo/pgwatch-demo.mp4" type="video/mp4" />
+                        </video>
                         <img
                             class="shot-light"
-                            src="assets/ss/03.png"
-                            width="1920"
-                            height="1048"
+                            data-demo-fallback
+                            src="assets/ss/editor-light.png"
+                            width="1330"
+                            height="870"
                             alt="PgWatch SQL editor with query results, light appearance"
                             fetchpriority="high"
-                        /><img
+                        />
+                        <img
                             class="shot-dark"
-                            src="assets/ss/02.png"
-                            width="1920"
-                            height="1048"
+                            data-demo-fallback
+                            src="assets/ss/editor-dark.png"
+                            width="1330"
+                            height="870"
                             alt="PgWatch SQL editor with query results, dark appearance"
                             fetchpriority="high"
                         />
@@ -349,10 +345,7 @@
                     <p class="swipe-hint">
                         Swipe the screenshot to explore &rarr;
                     </p>
-                    <div
-                        class="mobile-only"
-                        style="margin-top: 6px; padding-bottom: 36px"
-                    >
+                    <div class="mobile-only" style="margin-top: 10px">
                         <button class="btn btn-flat" type="button" data-share>
                             <svg
                                 class="icon"
@@ -377,9 +370,9 @@
                             administration suite.
                         </p>
                     </div>
-                    <div class="grid">
-                        <article class="card">
-                            <div class="tile">
+                    <div class="feature-grid">
+                        <article class="feature-item">
+                            <span class="feature-icon">
                                 <svg
                                     class="icon"
                                     aria-hidden="true"
@@ -387,17 +380,17 @@
                                 >
                                     <use href="#icon-code"></use>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>SQL editor</h3>
                             <p>
                                 Persistent sessions with transactions, temp
-                                tables and SET parameters. Run a selection with
-                                <kbd>Ctrl</kbd>+<kbd>Enter</kbd> and cancel
-                                while it runs.
+                                tables and <code>SET</code> parameters. Run a
+                                selection with <kbd>Ctrl</kbd>+<kbd>Enter</kbd>
+                                and cancel while it runs.
                             </p>
                         </article>
-                        <article class="card">
-                            <div class="tile">
+                        <article class="feature-item">
+                            <span class="feature-icon">
                                 <svg
                                     class="icon"
                                     aria-hidden="true"
@@ -405,7 +398,7 @@
                                 >
                                     <use href="#icon-database"></use>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>Database explorer</h3>
                             <p>
                                 Browse schemas, tables, views and materialized
@@ -413,8 +406,8 @@
                                 and preview 100 rows.
                             </p>
                         </article>
-                        <article class="card">
-                            <div class="tile">
+                        <article class="feature-item">
+                            <span class="feature-icon">
                                 <svg
                                     class="icon"
                                     aria-hidden="true"
@@ -422,16 +415,16 @@
                                 >
                                     <use href="#icon-table"></use>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>Results grid</h3>
                             <p>
-                                A virtualized grid that tells SQL
-                                <code>NULL</code> from empty text, handles
+                                A virtualized grid that distinguishes SQL
+                                <code>NULL</code> from empty text, formats
                                 JSONB, UUIDs and arrays, and copies rows.
                             </p>
                         </article>
-                        <article class="card">
-                            <div class="tile">
+                        <article class="feature-item">
+                            <span class="feature-icon">
                                 <svg
                                     class="icon"
                                     aria-hidden="true"
@@ -439,7 +432,7 @@
                                 >
                                     <use href="#icon-activity"></use>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>Sessions &amp; locks</h3>
                             <p>
                                 Watch <code>pg_stat_activity</code>, wait events
@@ -447,8 +440,8 @@
                                 connection.
                             </p>
                         </article>
-                        <article class="card">
-                            <div class="tile">
+                        <article class="feature-item">
+                            <span class="feature-icon">
                                 <svg
                                     class="icon"
                                     aria-hidden="true"
@@ -456,15 +449,15 @@
                                 >
                                     <use href="#icon-git-branch"></use>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>Query plans</h3>
                             <p>
                                 Turn EXPLAIN JSON into an expandable tree and
-                                compare estimated with actual rows.
+                                compare estimated with actual rows and timing.
                             </p>
                         </article>
-                        <article class="card">
-                            <div class="tile">
+                        <article class="feature-item">
+                            <span class="feature-icon">
                                 <svg
                                     class="icon"
                                     aria-hidden="true"
@@ -472,15 +465,15 @@
                                 >
                                     <use href="#icon-history"></use>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>Query history</h3>
                             <p>
                                 Search, reload and copy past queries. Recognized
-                                password literals are redacted.
+                                password literals are redacted before storage.
                             </p>
                         </article>
-                        <article class="card">
-                            <div class="tile">
+                        <article class="feature-item">
+                            <span class="feature-icon">
                                 <svg
                                     class="icon"
                                     aria-hidden="true"
@@ -488,15 +481,15 @@
                                 >
                                     <use href="#icon-gauge"></use>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>Performance insights</h3>
                             <p>
                                 Cache hits, index usage and activity statistics,
                                 shown with context rather than as advice.
                             </p>
                         </article>
-                        <article class="card">
-                            <div class="tile">
+                        <article class="feature-item">
+                            <span class="feature-icon">
                                 <svg
                                     class="icon"
                                     aria-hidden="true"
@@ -504,11 +497,11 @@
                                 >
                                     <use href="#icon-lock"></use>
                                 </svg>
-                            </div>
+                            </span>
                             <h3>Connections &amp; TLS</h3>
                             <p>
                                 Test connections, pick Prefer, Require or
-                                Disable, and keep passwords in the system
+                                Disable, and store passwords in the system
                                 keyring.
                             </p>
                         </article>
@@ -523,78 +516,115 @@
 
             <section class="section" id="screenshots">
                 <div class="container">
-                    <div class="heading">
+                    <div class="heading heading-center">
                         <h2>Designed to feel at home</h2>
                         <p>
                             PgWatch follows light and dark appearance and your
                             GNOME accent colour.
                         </p>
                     </div>
-                    <div
-                        class="toggle-group"
-                        role="tablist"
-                        aria-label="Screenshots"
-                    >
-                        <button
-                            class="toggle"
-                            role="tab"
-                            aria-selected="true"
-                            data-image="assets/ss/02.png"
-                            data-title="SQL editor, dark"
-                            data-desc="Schema browser, editor with highlighting, and a results grid with copy and export."
-                            data-alt="PgWatch SQL editor in dark appearance"
+                    <div class="toggle-wrap">
+                        <div
+                            class="toggle-group"
+                            role="tablist"
+                            aria-label="PgWatch workflow screenshots"
                         >
-                            Dark
-                        </button>
-                        <button
-                            class="toggle"
-                            role="tab"
-                            aria-selected="false"
-                            tabindex="-1"
-                            data-image="assets/ss/03.png"
-                            data-title="SQL editor, light"
-                            data-desc="The same workspace in light appearance, with the schema sidebar and results grid."
-                            data-alt="PgWatch SQL editor in light appearance"
-                        >
-                            Light
-                        </button>
-                        <button
-                            class="toggle"
-                            role="tab"
-                            aria-selected="false"
-                            tabindex="-1"
-                            data-image="assets/ss/01.png"
-                            data-title="Connect"
-                            data-desc="Open a saved profile, or connect with TLS and a password kept in your keyring."
-                            data-alt="PgWatch connection screen"
-                            data-flat="1"
-                        >
-                            Connect
-                        </button>
+                            <!-- Drop-in asset naming: assets/ss/<slot>-dark.png & <slot>-light.png (or single <slot>.png) -->
+                            <button
+                                class="toggle"
+                                role="tab"
+                                aria-selected="true"
+                                data-slot="editor"
+                                data-dark="assets/ss/editor-dark.png"
+                                data-light="assets/ss/editor-light.png"
+                                data-title="SQL Editor"
+                                data-desc="Write multi-table SQL with syntax highlighting and inspect NULL, sizes, and statistics in a virtualized results grid."
+                                data-alt="PgWatch SQL Editor with populated query results grid"
+                            >
+                                SQL Editor
+                            </button>
+                            <button
+                                class="toggle"
+                                role="tab"
+                                aria-selected="false"
+                                tabindex="-1"
+                                data-slot="explain"
+                                data-dark="assets/ss/explain-dark.png"
+                                data-light="assets/ss/explain-light.png"
+                                data-title="Query Plan (EXPLAIN ANALYZE)"
+                                data-desc="Expandable plan tree comparing estimated vs. actual rows, loops, buffers, and per-node runtime bars."
+                                data-alt="PgWatch EXPLAIN ANALYZE query plan view"
+                            >
+                                Query Plan
+                            </button>
+                            <button
+                                class="toggle"
+                                role="tab"
+                                aria-selected="false"
+                                tabindex="-1"
+                                data-slot="sessions"
+                                data-dark="assets/ss/sessions-dark.png"
+                                data-light="assets/ss/sessions-light.png"
+                                data-title="Sessions &amp; Locks"
+                                data-desc="Live pg_stat_activity, wait events, and blocking session relationships on a read-only connection."
+                                data-alt="PgWatch Sessions and Locks monitoring view"
+                            >
+                                Sessions &amp; Locks
+                            </button>
+                            <button
+                                class="toggle"
+                                role="tab"
+                                aria-selected="false"
+                                tabindex="-1"
+                                data-slot="performance"
+                                data-dark="assets/ss/performance-dark.png"
+                                data-light="assets/ss/performance-light.png"
+                                data-title="Performance"
+                                data-desc="Database size, activity metrics, index counts, and index vs. sequential table scan ratios."
+                                data-alt="PgWatch Performance overview"
+                            >
+                                Performance
+                            </button>
+                            <button
+                                class="toggle"
+                                role="tab"
+                                aria-selected="false"
+                                tabindex="-1"
+                                data-slot="connect"
+                                data-dark="assets/ss/connect-dark.png"
+                                data-light="assets/ss/connect-light.png"
+                                data-title="Connections &amp; TLS"
+                                data-desc="Test profiles with Prefer, Require, or Disable TLS modes and store passwords in the system keyring."
+                                data-alt="PgWatch connection dialog with TLS and keyring options"
+                            >
+                                Connections &amp; TLS
+                            </button>
+                        </div>
                     </div>
                     <div class="gallery-frame" id="gallery-frame">
                         <img
                             id="gallery-image"
-                            src="assets/ss/02.png"
-                            width="1920"
-                            height="1048"
-                            alt="PgWatch SQL editor in dark appearance"
+                            src="assets/ss/editor-dark.png"
+                            width="1330"
+                            height="870"
+                            alt="PgWatch SQL Editor with populated query results grid"
                             loading="lazy"
                         />
                     </div>
                     <p class="swipe-hint">Swipe the screenshot sideways</p>
                     <p class="gallery-caption" aria-live="polite">
-                        <strong id="gallery-title">SQL editor, dark</strong
-                        ><span id="gallery-desc"
-                            >Schema browser, editor with highlighting, and a
-                            results grid with copy and export.</span
-                        >
+                        <strong id="gallery-title">SQL Editor</strong>
+                        <span id="gallery-desc">
+                            Write multi-table SQL with syntax highlighting and
+                            inspect NULL, timestamps, JSONB, and UUIDs in a
+                            virtualized results grid.
+                        </span>
                     </p>
                 </div>
             </section>
 
             <section class="section alt" id="safety">
-                <div class="container split">
+                <div class="container split split-center">
                     <div>
                         <h2>Careful by design</h2>
                         <p>
@@ -605,102 +635,108 @@
                     </div>
                     <ul class="boxed">
                         <li class="row">
-                            <span class="row-icon"
-                                ><svg
+                            <span class="row-icon">
+                                <svg
                                     class="icon"
                                     aria-hidden="true"
                                     focusable="false"
                                 >
-                                    <use href="#icon-activity"></use></svg
-                            ></span>
+                                    <use href="#icon-activity"></use>
+                                </svg>
+                            </span>
                             <div class="row-body">
-                                <strong>Read-only monitoring</strong
-                                ><small
+                                <strong>Read-only monitoring</strong>
+                                <small
                                     >Sessions and locks never share your SQL
                                     session.</small
                                 >
                             </div>
                         </li>
                         <li class="row">
-                            <span class="row-icon"
-                                ><svg
+                            <span class="row-icon">
+                                <svg
                                     class="icon"
                                     aria-hidden="true"
                                     focusable="false"
                                 >
-                                    <use href="#icon-git-branch"></use></svg
-                            ></span>
+                                    <use href="#icon-git-branch"></use>
+                                </svg>
+                            </span>
                             <div class="row-body">
-                                <strong>Isolated EXPLAIN ANALYZE</strong
-                                ><small
+                                <strong>Isolated EXPLAIN ANALYZE</strong>
+                                <small
                                     >Runs on its own connection, so your open
                                     transaction is untouched.</small
                                 >
                             </div>
                         </li>
                         <li class="row">
-                            <span class="row-icon"
-                                ><svg
+                            <span class="row-icon">
+                                <svg
                                     class="icon"
                                     aria-hidden="true"
                                     focusable="false"
                                 >
-                                    <use href="#icon-shield"></use></svg
-                            ></span>
+                                    <use href="#icon-shield"></use>
+                                </svg>
+                            </span>
                             <div class="row-body">
-                                <strong>SQL risk guard</strong
-                                ><small
+                                <strong>SQL risk guard</strong>
+                                <small
                                     >Statements are parsed so destructive SQL is
                                     harder to run by accident.</small
                                 >
                             </div>
                         </li>
                         <li class="row">
-                            <span class="row-icon"
-                                ><svg
+                            <span class="row-icon">
+                                <svg
                                     class="icon"
                                     aria-hidden="true"
                                     focusable="false"
                                 >
-                                    <use href="#icon-history"></use></svg
-                            ></span>
+                                    <use href="#icon-history"></use>
+                                </svg>
+                            </span>
                             <div class="row-body">
-                                <strong>Password redaction</strong
-                                ><small
+                                <strong>Password redaction</strong>
+                                <small
                                     >Recognized password literals never reach
                                     stored history.</small
                                 >
                             </div>
                         </li>
                         <li class="row">
-                            <span class="row-icon"
-                                ><svg
+                            <span class="row-icon">
+                                <svg
                                     class="icon"
                                     aria-hidden="true"
                                     focusable="false"
                                 >
-                                    <use href="#icon-lock"></use></svg
-                            ></span>
+                                    <use href="#icon-lock"></use>
+                                </svg>
+                            </span>
                             <div class="row-body">
-                                <strong>System keyring</strong
-                                ><small
+                                <strong>System keyring</strong>
+                                <small
                                     >Saved passwords live in the Secret Service,
                                     not in settings.</small
                                 >
                             </div>
                         </li>
                         <li class="row">
-                            <span class="row-icon"
-                                ><svg
+                            <span class="row-icon">
+                                <svg
                                     class="icon"
                                     aria-hidden="true"
                                     focusable="false"
                                 >
-                                    <use href="#icon-table"></use></svg
-                            ></span>
+                                    <use href="#icon-table"></use>
+                                </svg>
+                            </span>
                             <div class="row-body">
-                                <strong>Bounded results</strong
-                                ><small
+                                <strong>Bounded results</strong>
+                                <small
                                     >Previews and fetches are capped, with clear
                                     truncation feedback.</small
                                 >
@@ -716,174 +752,513 @@
                         <h2>A Rust core under a native interface</h2>
                         <p>
                             Database work lives in <code>pgwatch-core</code>,
-                            separate from the GTK4 interface.
+                            separate from the GTK 4 interface.
                         </p>
                     </div>
-                    <div class="layers">
-                        <div class="layer">
-                            <h3>GTK4 + Libadwaita <small>frontend</small></h3>
-                            <ul>
-                                <li>Main workspace</li>
-                                <li>SQL editor &amp; results</li>
-                                <li>Database explorer</li>
-                                <li>Sessions &amp; performance</li>
-                                <li>Query history</li>
-                                <li>Preferences</li>
-                            </ul>
-                        </div>
-                        <div class="link-down">
+
+                    <figure class="arch-figure">
+                        <div class="arch-frame">
                             <svg
-                                style="transform: rotate(90deg)"
-                                class="icon"
-                                aria-hidden="true"
-                                focusable="false"
+                                class="arch-diagram"
+                                viewBox="0 0 920 468"
+                                role="img"
+                                aria-labelledby="arch-svg-title arch-svg-desc"
+                                xmlns="http://www.w3.org/2000/svg"
                             >
-                                <use href="#icon-arrow-right"></use>
+                                <title id="arch-svg-title">
+                                    PgWatch three-layer architecture diagram
+                                </title>
+                                <desc id="arch-svg-desc">
+                                    GTK 4 + Libadwaita Frontend connects to the
+                                    pgwatch-core Rust library, which communicates
+                                    with the PostgreSQL server over tokio-postgres
+                                    and TLS.
+                                </desc>
+                                <defs>
+                                    <marker
+                                        id="arch-arrow"
+                                        viewBox="0 0 8 8"
+                                        refX="4"
+                                        refY="6.5"
+                                        markerWidth="7"
+                                        markerHeight="7"
+                                        orient="auto"
+                                    >
+                                        <path
+                                            d="M1 1.5 L4 6.5 L7 1.5"
+                                            class="svg-link"
+                                        />
+                                    </marker>
+                                </defs>
+
+                                <!-- Layer 1: Frontend -->
+                                <rect
+                                    x="16"
+                                    y="10"
+                                    width="888"
+                                    height="138"
+                                    rx="8"
+                                    class="svg-layer"
+                                />
+                                <text x="34" y="36" class="svg-title">
+                                    GTK 4 + Libadwaita (Frontend)
+                                </text>
+                                <text
+                                    x="886"
+                                    y="36"
+                                    text-anchor="end"
+                                    class="svg-meta"
+                                >
+                                    PRESENTATION &middot; src/
+                                </text>
+
+                                <rect
+                                    x="33"
+                                    y="50"
+                                    width="274"
+                                    height="36"
+                                    rx="5"
+                                    class="svg-module"
+                                />
+                                <text
+                                    x="170"
+                                    y="72"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    Main workspace
+                                </text>
+
+                                <rect
+                                    x="323"
+                                    y="50"
+                                    width="274"
+                                    height="36"
+                                    rx="5"
+                                    class="svg-module"
+                                />
+                                <text
+                                    x="460"
+                                    y="72"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    SQL editor &amp; results
+                                </text>
+
+                                <rect
+                                    x="613"
+                                    y="50"
+                                    width="274"
+                                    height="36"
+                                    rx="5"
+                                    class="svg-module"
+                                />
+                                <text
+                                    x="750"
+                                    y="72"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    Database explorer
+                                </text>
+
+                                <rect
+                                    x="33"
+                                    y="96"
+                                    width="274"
+                                    height="36"
+                                    rx="5"
+                                    class="svg-module"
+                                />
+                                <text
+                                    x="170"
+                                    y="118"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    Sessions &amp; performance
+                                </text>
+
+                                <rect
+                                    x="323"
+                                    y="96"
+                                    width="274"
+                                    height="36"
+                                    rx="5"
+                                    class="svg-module"
+                                />
+                                <text
+                                    x="460"
+                                    y="118"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    Query history
+                                </text>
+
+                                <rect
+                                    x="613"
+                                    y="96"
+                                    width="274"
+                                    height="36"
+                                    rx="5"
+                                    class="svg-module"
+                                />
+                                <text
+                                    x="750"
+                                    y="118"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    Preferences &amp; dialogs
+                                </text>
+
+                                <!-- Connectors 1 -> 2 -->
+                                <line
+                                    x1="170"
+                                    y1="148"
+                                    x2="170"
+                                    y2="180"
+                                    class="svg-link"
+                                    marker-end="url(#arch-arrow)"
+                                />
+                                <text x="182" y="169" class="svg-link-label">
+                                    queries &amp; plans
+                                </text>
+
+                                <line
+                                    x1="460"
+                                    y1="148"
+                                    x2="460"
+                                    y2="180"
+                                    class="svg-link"
+                                    marker-end="url(#arch-arrow)"
+                                />
+                                <text x="472" y="169" class="svg-link-label">
+                                    catalog &amp; session
+                                </text>
+
+                                <line
+                                    x1="750"
+                                    y1="148"
+                                    x2="750"
+                                    y2="180"
+                                    class="svg-link"
+                                    marker-end="url(#arch-arrow)"
+                                />
+                                <text x="762" y="169" class="svg-link-label">
+                                    monitoring &amp; state
+                                </text>
+
+                                <!-- Layer 2: Core Library (accented) -->
+                                <rect
+                                    x="16"
+                                    y="184"
+                                    width="888"
+                                    height="138"
+                                    rx="8"
+                                    class="svg-layer-core"
+                                />
+                                <text
+                                    x="34"
+                                    y="210"
+                                    class="svg-title svg-title-accent"
+                                >
+                                    pgwatch-core (Rust Library)
+                                </text>
+                                <text
+                                    x="886"
+                                    y="210"
+                                    text-anchor="end"
+                                    class="svg-meta"
+                                >
+                                    CORE &middot; crates/pg-core/
+                                </text>
+
+                                <rect
+                                    x="33"
+                                    y="224"
+                                    width="274"
+                                    height="36"
+                                    rx="5"
+                                    class="svg-module-core"
+                                />
+                                <text
+                                    x="170"
+                                    y="246"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    SQL parser &amp; risk guard
+                                </text>
+
+                                <rect
+                                    x="323"
+                                    y="224"
+                                    width="274"
+                                    height="36"
+                                    rx="5"
+                                    class="svg-module-core"
+                                />
+                                <text
+                                    x="460"
+                                    y="246"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    Persistent query session
+                                </text>
+
+                                <rect
+                                    x="613"
+                                    y="224"
+                                    width="274"
+                                    height="36"
+                                    rx="5"
+                                    class="svg-module-core"
+                                />
+                                <text
+                                    x="750"
+                                    y="246"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    Read-only monitor conn
+                                </text>
+
+                                <rect
+                                    x="33"
+                                    y="270"
+                                    width="274"
+                                    height="36"
+                                    rx="5"
+                                    class="svg-module-core"
+                                />
+                                <text
+                                    x="170"
+                                    y="292"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    Catalog introspection
+                                </text>
+
+                                <rect
+                                    x="323"
+                                    y="270"
+                                    width="274"
+                                    height="36"
+                                    rx="5"
+                                    class="svg-module-core"
+                                />
+                                <text
+                                    x="460"
+                                    y="292"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    EXPLAIN plan processing
+                                </text>
+
+                                <rect
+                                    x="613"
+                                    y="270"
+                                    width="274"
+                                    height="36"
+                                    rx="5"
+                                    class="svg-module-core"
+                                />
+                                <text
+                                    x="750"
+                                    y="292"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    Settings &amp; history
+                                </text>
+
+                                <!-- Connectors 2 -> 3 -->
+                                <line
+                                    x1="170"
+                                    y1="322"
+                                    x2="170"
+                                    y2="354"
+                                    class="svg-link"
+                                    marker-end="url(#arch-arrow)"
+                                />
+                                <text x="182" y="343" class="svg-link-label">
+                                    tokio-postgres + TLS
+                                </text>
+
+                                <line
+                                    x1="460"
+                                    y1="322"
+                                    x2="460"
+                                    y2="354"
+                                    class="svg-link"
+                                    marker-end="url(#arch-arrow)"
+                                />
+                                <text x="472" y="343" class="svg-link-label">
+                                    metadata queries
+                                </text>
+
+                                <line
+                                    x1="750"
+                                    y1="322"
+                                    x2="750"
+                                    y2="354"
+                                    class="svg-link"
+                                    marker-end="url(#arch-arrow)"
+                                />
+                                <text x="762" y="343" class="svg-link-label">
+                                    pg_stat_* views
+                                </text>
+
+                                <!-- Layer 3: Database -->
+                                <rect
+                                    x="16"
+                                    y="358"
+                                    width="888"
+                                    height="98"
+                                    rx="8"
+                                    class="svg-layer"
+                                />
+                                <text x="34" y="384" class="svg-title">
+                                    PostgreSQL Server
+                                </text>
+                                <text
+                                    x="886"
+                                    y="384"
+                                    text-anchor="end"
+                                    class="svg-meta"
+                                >
+                                    DATABASE ENGINE &middot; TCP / TLS
+                                </text>
+
+                                <rect
+                                    x="33"
+                                    y="398"
+                                    width="274"
+                                    height="40"
+                                    rx="5"
+                                    class="svg-module"
+                                />
+                                <text
+                                    x="170"
+                                    y="422"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    Server &amp; active sessions
+                                </text>
+
+                                <rect
+                                    x="323"
+                                    y="398"
+                                    width="274"
+                                    height="40"
+                                    rx="5"
+                                    class="svg-module"
+                                />
+                                <text
+                                    x="460"
+                                    y="422"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    System catalogs
+                                </text>
+
+                                <rect
+                                    x="613"
+                                    y="398"
+                                    width="274"
+                                    height="40"
+                                    rx="5"
+                                    class="svg-module"
+                                />
+                                <text
+                                    x="750"
+                                    y="422"
+                                    text-anchor="middle"
+                                    class="svg-node-text"
+                                >
+                                    Statistics &amp; activity views
+                                </text>
                             </svg>
                         </div>
-                        <div class="layer core">
-                            <h3>pgwatch-core <small>Rust library</small></h3>
-                            <ul>
-                                <li>SQL parser &amp; risk guard</li>
-                                <li>Persistent query session</li>
-                                <li>Read-only monitor connection</li>
-                                <li>Catalog introspection</li>
-                                <li>EXPLAIN plan processing</li>
-                                <li>Settings &amp; history</li>
-                            </ul>
-                        </div>
-                        <div class="link-down">
-                            <svg
-                                style="transform: rotate(90deg)"
-                                class="icon"
-                                aria-hidden="true"
-                                focusable="false"
-                            >
-                                <use href="#icon-arrow-right"></use>
-                            </svg>
-                        </div>
-                        <div class="layer">
-                            <h3>PostgreSQL <small>server</small></h3>
-                            <ul>
-                                <li>Server</li>
-                                <li>System catalogs</li>
-                                <li>Statistics &amp; activity views</li>
-                            </ul>
-                        </div>
+                    </figure>
+
+                    <div class="stack-wrap">
+                        <h3 class="stack-heading">Technology stack</h3>
+                        <ul class="stack">
+                            <li class="stack-row">
+                                <div>
+                                    <strong>Rust</strong>
+                                    <small>Application and core library</small>
+                                </div>
+                                <span class="row-suffix">Language</span>
+                            </li>
+                            <li class="stack-row">
+                                <div>
+                                    <strong>GTK 4 + Libadwaita</strong>
+                                    <small>Native GNOME desktop UI</small>
+                                </div>
+                                <span class="row-suffix">Interface</span>
+                            </li>
+                            <li class="stack-row">
+                                <div>
+                                    <strong>tokio-postgres</strong>
+                                    <small
+                                        >Async PostgreSQL driver, TLS via
+                                        postgres-native-tls</small
+                                    >
+                                </div>
+                                <span class="row-suffix">Database</span>
+                            </li>
+                            <li class="stack-row">
+                                <div>
+                                    <strong>Tokio</strong>
+                                    <small>Asynchronous runtime</small>
+                                </div>
+                                <span class="row-suffix">Runtime</span>
+                            </li>
+                            <li class="stack-row">
+                                <div>
+                                    <strong>sqlparser</strong>
+                                    <small>SQL parsing and risk checks</small>
+                                </div>
+                                <span class="row-suffix">SQL</span>
+                            </li>
+                            <li class="stack-row">
+                                <div>
+                                    <strong>Meson + Cargo</strong>
+                                    <small
+                                        >GResources bundled; installs a desktop
+                                        launcher</small
+                                    >
+                                </div>
+                                <span class="row-suffix">Build</span>
+                            </li>
+                            <li class="stack-row">
+                                <div>
+                                    <strong>Secret Service</strong>
+                                    <small
+                                        >System keyring password storage</small
+                                    >
+                                </div>
+                                <span class="row-suffix">Security</span>
+                            </li>
+                            <li class="stack-row">
+                                <div>
+                                    <strong>GPL-3.0-or-later</strong>
+                                    <small>Open source license</small>
+                                </div>
+                                <span class="row-suffix">License</span>
+                            </li>
+                        </ul>
                     </div>
-                    <ul class="boxed stack">
-                        <li class="row">
-                            <span class="row-icon"
-                                ><svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-code"></use></svg
-                            ></span>
-                            <div class="row-body">
-                                <strong>Rust (Edition 2024)</strong
-                                ><small>Application and core library</small>
-                            </div>
-                            <span class="row-suffix">Language</span>
-                        </li>
-                        <li class="row">
-                            <span class="row-icon"
-                                ><svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-layers"></use></svg
-                            ></span>
-                            <div class="row-body">
-                                <strong>GTK 4 + Libadwaita</strong
-                                ><small>Native GNOME desktop UI</small>
-                            </div>
-                            <span class="row-suffix">Interface</span>
-                        </li>
-                        <li class="row">
-                            <span class="row-icon"
-                                ><svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-database"></use></svg
-                            ></span>
-                            <div class="row-body">
-                                <strong>tokio-postgres</strong
-                                ><small
-                                    >Async PostgreSQL driver, TLS via
-                                    postgres-native-tls</small
-                                >
-                            </div>
-                            <span class="row-suffix">Database</span>
-                        </li>
-                        <li class="row">
-                            <span class="row-icon"
-                                ><svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-activity"></use></svg
-                            ></span>
-                            <div class="row-body">
-                                <strong>Tokio</strong
-                                ><small>Asynchronous runtime</small>
-                            </div>
-                            <span class="row-suffix">Runtime</span>
-                        </li>
-                        <li class="row">
-                            <span class="row-icon"
-                                ><svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-code"></use></svg
-                            ></span>
-                            <div class="row-body">
-                                <strong>sqlparser</strong
-                                ><small>Parsing and risk checks</small>
-                            </div>
-                            <span class="row-suffix">SQL</span>
-                        </li>
-                        <li class="row">
-                            <span class="row-icon"
-                                ><svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-terminal"></use></svg
-                            ></span>
-                            <div class="row-body">
-                                <strong>Meson + Cargo</strong
-                                ><small
-                                    >GResources bundled; installs a
-                                    launcher</small
-                                >
-                            </div>
-                            <span class="row-suffix">Build</span>
-                        </li>
-                        <li class="row">
-                            <span class="row-icon"
-                                ><svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-lock"></use></svg
-                            ></span>
-                            <div class="row-body">
-                                <strong>Secret Service</strong
-                                ><small>System keyring password storage</small>
-                            </div>
-                            <span class="row-suffix">Security</span>
-                        </li>
-                    </ul>
                 </div>
             </section>
 
@@ -892,57 +1267,172 @@
                     <div>
                         <h2>Build it on Linux</h2>
                         <p>
-                            PgWatch builds with Meson and Cargo. Grab a release,
-                            or compile from source.
+                            PgWatch builds with Meson and Cargo. Download a
+                            release binary, or compile directly from source.
                         </p>
                         <p class="req">
-                            Requires Rust, Cargo, Meson, Ninja, and GTK4 and
-                            Libadwaita development libraries.
+                            Install the system build dependencies for your
+                            distribution before running
+                            <code>meson setup</code>.
                         </p>
-                        <div
-                            class="actions"
-                            style="justify-content: flex-start"
-                        >
+                        <div class="install-links">
                             <a
                                 class="btn btn-suggested"
                                 href="https://github.com/yashG0/pgwatch/releases"
                                 target="_blank"
                                 rel="noreferrer"
                                 >View releases</a
-                            ><a
+                            >
+                            <a
                                 class="btn"
                                 href="https://github.com/yashG0/pgwatch#readme"
                                 target="_blank"
                                 rel="noreferrer"
-                                ><svg
+                            >
+                                <svg
                                     class="icon"
                                     aria-hidden="true"
                                     focusable="false"
                                 >
                                     <use href="#icon-book-open"></use>
                                 </svg>
-                                README</a
+                                README
+                            </a>
+                        </div>
+                        <div class="install-meta-links">
+                            <a
+                                href="https://github.com/yashG0/pgwatch/releases"
+                                target="_blank"
+                                rel="noreferrer"
+                                >Releases &amp; changelog</a
+                            >
+                            <span aria-hidden="true">&middot;</span>
+                            <a href="docs/troubleshooting.html"
+                                >Troubleshooting guide</a
                             >
                         </div>
                     </div>
-                    <div class="terminal">
-                        <button
-                            class="btn"
-                            type="button"
-                            data-copy="git clone https://github.com/yashG0/pgwatch.git && cd pgwatch && meson setup _build && meson compile -C _build"
-                        >
-                            Copy
-                        </button>
-                        <div>
-                            <i>$</i>git clone
-                            https://github.com/yashG0/pgwatch.git
+
+                    <div class="install-col">
+                        <div class="deps-box">
+                            <div class="deps-header">
+                                <span class="deps-label"
+                                    >System dependencies</span
+                                >
+                                <div
+                                    class="deps-tabs"
+                                    role="tablist"
+                                    aria-label="Linux distribution"
+                                >
+                                    <button
+                                        class="deps-tab"
+                                        type="button"
+                                        role="tab"
+                                        aria-selected="true"
+                                        aria-controls="dep-fedora"
+                                    >
+                                        Fedora
+                                    </button>
+                                    <button
+                                        class="deps-tab"
+                                        type="button"
+                                        role="tab"
+                                        aria-selected="false"
+                                        tabindex="-1"
+                                        aria-controls="dep-debian"
+                                    >
+                                        Debian / Ubuntu
+                                    </button>
+                                    <button
+                                        class="deps-tab"
+                                        type="button"
+                                        role="tab"
+                                        aria-selected="false"
+                                        tabindex="-1"
+                                        aria-controls="dep-arch"
+                                    >
+                                        Arch
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="deps-panel" id="dep-fedora" role="tabpanel">
+                                <code id="cmd-fedora"
+                                    >sudo dnf install rust cargo meson ninja-build gcc pkgconf-pkg-config gtk4-devel libadwaita-devel gtksourceview5-devel openssl-devel gettext</code
+                                >
+                                <button
+                                    class="btn copy-inline"
+                                    type="button"
+                                    data-copy-target="#cmd-fedora"
+                                    data-copy-label="Fedora command copied"
+                                >
+                                    Copy
+                                </button>
+                            </div>
+                            <div
+                                class="deps-panel"
+                                id="dep-debian"
+                                role="tabpanel"
+                                hidden
+                            >
+                                <code id="cmd-debian"
+                                    >sudo apt install cargo rustc meson ninja-build build-essential pkg-config libgtk-4-dev libadwaita-1-dev libgtksourceview-5-dev libssl-dev gettext</code
+                                >
+                                <button
+                                    class="btn copy-inline"
+                                    type="button"
+                                    data-copy-target="#cmd-debian"
+                                    data-copy-label="Debian/Ubuntu command copied"
+                                >
+                                    Copy
+                                </button>
+                            </div>
+                            <div
+                                class="deps-panel"
+                                id="dep-arch"
+                                role="tabpanel"
+                                hidden
+                            >
+                                <code id="cmd-arch"
+                                    >sudo pacman -S rust meson ninja base-devel pkgconf gtk4 libadwaita gtksourceview5 openssl gettext</code
+                                >
+                                <button
+                                    class="btn copy-inline"
+                                    type="button"
+                                    data-copy-target="#cmd-arch"
+                                    data-copy-label="Arch command copied"
+                                >
+                                    Copy
+                                </button>
+                            </div>
                         </div>
-                        <div><i>$</i>cd pgwatch</div>
-                        <div><i>$</i>meson setup _build</div>
-                        <div><i>$</i>meson compile -C _build</div>
-                        <div class="c"># run it, or install system-wide</div>
-                        <div><i>$</i>_build/src/pgwatch</div>
-                        <div><i>$</i>sudo meson install -C _build</div>
+
+                        <div class="terminal">
+                            <div class="terminal-bar">
+                                <span>Build from source</span>
+                                <button
+                                    class="copy-btn"
+                                    type="button"
+                                    data-copy="git clone https://github.com/yashG0/pgwatch.git && cd pgwatch && meson setup _build && meson compile -C _build"
+                                    data-copy-label="Build commands copied"
+                                >
+                                    Copy
+                                </button>
+                            </div>
+                            <div class="terminal-body">
+                                <div>
+                                    <i>$</i>git clone
+                                    https://github.com/yashG0/pgwatch.git
+                                </div>
+                                <div><i>$</i>cd pgwatch</div>
+                                <div><i>$</i>meson setup _build</div>
+                                <div><i>$</i>meson compile -C _build</div>
+                                <div class="c">
+                                    # run it, or install system-wide
+                                </div>
+                                <div><i>$</i>_build/src/pgwatch</div>
+                                <div><i>$</i>sudo meson install -C _build</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -952,8 +1442,8 @@
                     <img
                         src="assets/logo/logo.svg"
                         alt=""
-                        width="72"
-                        height="72"
+                        width="60"
+                        height="60"
                     />
                     <h2>Keep your focus on the data.</h2>
                     <p>
@@ -962,47 +1452,60 @@
                     </p>
                     <div class="actions">
                         <a
-                            class="btn btn-suggested btn-pill"
+                            class="btn btn-suggested btn-lg"
                             href="https://github.com/yashG0/pgwatch"
                             target="_blank"
                             rel="noreferrer"
-                            ><svg
+                        >
+                            <svg
                                 class="icon"
                                 aria-hidden="true"
                                 focusable="false"
                             >
                                 <use href="#icon-github"></use>
                             </svg>
-                            PgWatch on GitHub</a
-                        >
+                            PgWatch on GitHub
+                        </a>
                     </div>
                 </div>
             </section>
         </main>
+
         <footer class="site-footer">
             <div class="container footer-inner">
-                <a class="brand" href="index.html"
-                    ><img
-                        src="assets/logo/logo.svg"
-                        alt=""
-                        width="24"
-                        height="24"
-                    /><span>PgWatch</span></a
-                >
-                <span>© <span id="year">2026</span> · GPL-3.0-or-later</span>
+                <div class="footer-meta">
+                    <a class="brand" href="index.html">
+                        <img
+                            src="assets/logo/logo.svg"
+                            alt=""
+                            width="22"
+                            height="22"
+                        />
+                        <span>PgWatch</span>
+                    </a>
+                    <span>&copy; <span id="year">2027</span> &middot; GPL-3.0-or-later</span>
+                </div>
                 <div class="footer-links">
                     <a
                         href="https://github.com/yashG0/pgwatch"
                         target="_blank"
                         rel="noreferrer"
                         >GitHub</a
-                    ><a
+                    >
+                    <a
+                        href="https://github.com/yashG0/pgwatch/releases"
+                        target="_blank"
+                        rel="noreferrer"
+                        >Releases</a
+                    >
+                    <a
                         href="https://github.com/yashG0/pgwatch/issues"
                         target="_blank"
                         rel="noreferrer"
                         >Issues</a
-                    ><a href="docs/shortcuts.html">Shortcuts</a
-                    ><a href="docs/troubleshooting.html">Troubleshooting</a>
+                    >
+                    <a href="docs/shortcuts.html">Shortcuts</a>
+                    <a href="docs/troubleshooting.html">Troubleshooting</a>
                 </div>
             </div>
         </footer>

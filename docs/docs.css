@@ -1,217 +1,336 @@
-/* Documentation pages — shares tokens from ../styles.css */
+/* Documentation pages — shares tokens and header/footer from ../styles.css */
 .doc-page {
-    width: min(760px, calc(100% - 48px));
+    width: min(820px, calc(100% - 48px));
     margin: 0 auto;
-    padding: 56px 0 72px;
+    padding: 48px 0 80px;
 }
-.doc-kicker {
+
+.doc-breadcrumb {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 12px;
-    padding: 2px 12px;
-    border-radius: 99px;
-    background: var(--accent-tint);
+    margin-bottom: 18px;
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+.doc-breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--dim);
+    font-weight: 600;
+}
+
+.doc-breadcrumb a:hover {
     color: var(--accent-color);
-    font-size: 13px;
-    font-weight: 700;
 }
+
+.doc-kicker {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent-color);
+    margin-bottom: 8px;
+}
+
 .doc-page h1 {
-    font-size: clamp(2rem, 4.5vw, 2.8rem);
-    line-height: 1.15;
+    font-size: clamp(1.9rem, 4vw, 2.55rem);
+    line-height: 1.14;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
 }
+
 .doc-lede {
     margin-top: 12px;
+    max-width: 62ch;
     color: var(--dim);
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+    line-height: 1.58;
 }
-.doc-callout,
+
+.doc-note {
+    margin-top: 18px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+    color: var(--muted);
+    font-size: 13.5px;
+    max-width: 64ch;
+}
+
 .doc-warning {
-    margin-top: 24px;
-    padding: 14px 18px;
-    border-radius: var(--r);
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--r-sm);
     border: 1px solid var(--border);
-    background: var(--card-bg);
+    border-left: 3px solid var(--warning);
+    background: var(--window-bg);
 }
-.doc-callout {
-    border-left: 4px solid var(--accent-bg);
-}
-.doc-warning {
-    border-left: 4px solid #e5a50a;
-    margin-top: 16px;
-}
-.doc-callout strong,
+
 .doc-warning strong {
     display: block;
+    font-size: 13.5px;
     margin-bottom: 2px;
 }
-.doc-callout p,
+
 .doc-warning p {
     color: var(--dim);
-    font-size: 15px;
+    font-size: 13.5px;
+    line-height: 1.5;
 }
+
+/* Topic filter / jump chips on troubleshooting */
 .topic-nav {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 28px 0 0;
+    margin: 26px 0 0;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border-subtle);
 }
+
 .topic-nav a {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px 14px;
-    border-radius: 99px;
-    background: var(--shade);
-    font-size: 14px;
-    font-weight: 700;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--card-bg);
+    color: var(--dim);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    transition:
+        background 0.14s,
+        border-color 0.14s,
+        color 0.14s;
 }
+
 .topic-nav a:hover {
-    background: var(--shade-hover);
+    background: var(--shade);
+    color: var(--fg);
 }
+
+.topic-nav a.is-active {
+    border-color: var(--accent-border);
+    background: var(--accent-tint);
+    color: var(--accent-color);
+}
+
+.topic-nav a .icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* Sections */
 .doc-section {
     margin-top: 44px;
+    scroll-margin-top: 76px;
 }
-.doc-section-heading > div {
+
+.doc-section-heading {
     display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.doc-section-heading .icon,
-.doc-index {
-    display: none;
-}
-.doc-section-heading p {
-    margin: 4px 0 0;
-    color: var(--dim);
-}
-.doc-section h2 {
-    font-size: 1.35rem;
-    font-weight: 800;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
     margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
 }
-.help-card,
-.shortcut-row {
-    padding: 18px 20px;
+
+.doc-section h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.doc-section-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+
+.doc-section-intro {
+    color: var(--dim);
+    font-size: 14.5px;
+    margin: -4px 0 16px;
+}
+
+/* Hairline-divided shortcut lists */
+.shortcut-table {
     border: 1px solid var(--border);
     border-radius: var(--r);
     background: var(--card-bg);
+    overflow: hidden;
 }
-.help-card + .help-card,
-.shortcut-row + .shortcut-row {
-    margin-top: 12px;
-}
-.help-card h3,
-.shortcut-row h3 {
-    font-size: 1.02rem;
-    font-weight: 700;
-    margin-bottom: 6px;
-}
-.help-card p,
-.shortcut-row p,
-.doc-prose p {
-    color: var(--dim);
-    font-size: 15.5px;
-}
-.help-card p + p,
-.doc-prose p + p {
-    margin-top: 10px;
-}
-.help-card ul {
-    margin: 10px 0;
-    padding-left: 20px;
-    color: var(--dim);
-    font-size: 15.5px;
-}
-.help-card li + li {
-    margin-top: 4px;
-}
-.help-card code,
-.doc-prose code {
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--shade);
-    font-size: 0.88em;
-}
-.help-card pre {
-    margin: 12px 0 0;
-    padding: 14px 16px;
-    border-radius: 10px;
-    background: #1d1d20;
-    color: #ebebed;
-    font-size: 13.5px;
-    line-height: 1.7;
-    overflow-x: auto;
-}
-.help-card pre code {
-    padding: 0;
-    background: none;
-}
-.inline-link {
-    display: inline-block;
-    margin-top: 10px;
-    font-weight: 700;
-    color: var(--accent-color);
-}
-.inline-link:hover {
-    text-decoration: underline;
-}
+
 .shortcut-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    padding: 13px 18px;
 }
+
+.shortcut-row + .shortcut-row {
+    border-top: 1px solid var(--border-subtle);
+}
+
+.shortcut-row h3 {
+    font-size: 14.5px;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.shortcut-row p {
+    color: var(--dim);
+    font-size: 13.5px;
+    line-height: 1.45;
+    margin-top: 2px;
+}
+
 .key-combo {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+    flex: none;
+}
+
+/* Troubleshooting help cards */
+.help-card {
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    background: var(--card-bg);
+}
+
+.help-card + .help-card {
+    margin-top: 14px;
+}
+
+.help-card h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.help-card p,
+.doc-prose p {
+    color: var(--dim);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.help-card p + p,
+.doc-prose p + p {
+    margin-top: 10px;
+}
+
+.help-card ul {
+    margin: 10px 0 0;
+    padding-left: 20px;
+    color: var(--dim);
+    font-size: 14.5px;
+    line-height: 1.55;
+}
+
+.help-card li + li {
+    margin-top: 4px;
+}
+
+/* Copyable command blocks matching #install style */
+.code-block {
+    margin-top: 14px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--code-border);
+    background: var(--code-bg);
+    color: var(--code-fg);
+    overflow: hidden;
+}
+
+.code-block-bar {
     display: flex;
     align-items: center;
-    gap: 6px;
-    color: var(--dim);
-    white-space: nowrap;
+    justify-content: space-between;
+    padding: 6px 10px 6px 14px;
+    background: var(--code-header-bg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--code-muted);
 }
+
+.code-block pre {
+    margin: 0;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.65;
+    overflow-x: auto;
+}
+
+.code-block pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+}
+
+.inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-color);
+}
+
+.inline-link:hover {
+    text-decoration: underline;
+}
+
 .doc-footer-callout {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
     flex-wrap: wrap;
-    margin-top: 56px;
-    padding: 24px;
+    margin-top: 52px;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
     border-radius: var(--r);
-    background: var(--accent-tint);
+    background: var(--card-bg);
 }
-.doc-footer-callout .eyebrow {
-    display: none;
-}
+
 .doc-footer-callout h2 {
-    font-size: 1.2rem;
-    font-weight: 800;
+    font-size: 1.08rem;
+    font-weight: 700;
 }
+
 .doc-footer-callout p {
     color: var(--dim);
-    margin-top: 4px;
-    font-size: 15px;
-}
-.doc-footer-callout .button {
-    display: inline-flex;
-    align-items: center;
-    min-height: 34px;
-    padding: 0 16px;
-    border-radius: 99px;
-    background: var(--accent-bg);
-    color: var(--accent-fg);
-    font-weight: 700;
+    margin-top: 3px;
     font-size: 14px;
 }
+
 @media (max-width: 640px) {
     .doc-page {
         width: calc(100% - 32px);
-        padding: 32px 0 48px;
+        padding: 28px 0 56px;
     }
     .doc-page h1 {
-        font-size: 1.9rem;
+        font-size: 1.8rem;
     }
     .doc-lede {
         font-size: 1rem;
@@ -219,12 +338,14 @@
     .shortcut-row {
         flex-direction: column;
         align-items: flex-start;
+        gap: 8px;
+        padding: 13px 14px;
     }
     .topic-nav {
         flex-wrap: nowrap;
         overflow-x: auto;
         margin-inline: -16px;
-        padding: 0 16px 4px;
+        padding: 0 16px 16px;
         scrollbar-width: none;
     }
     .topic-nav::-webkit-scrollbar {
@@ -232,28 +353,21 @@
     }
     .topic-nav a {
         white-space: nowrap;
-        padding: 10px 16px;
-        min-height: 44px;
+        height: 36px;
+        padding: 0 12px;
+        flex: none;
     }
-    .help-card,
-    .shortcut-row {
+    .help-card {
         padding: 16px;
     }
-    .help-card ul {
-        padding-left: 18px;
-    }
-    .help-card pre {
-        font-size: 12.5px;
-    }
     .doc-section {
-        margin-top: 32px;
+        margin-top: 34px;
     }
     .doc-footer-callout {
         padding: 18px;
     }
-    .doc-footer-callout .button {
+    .doc-footer-callout .btn {
         width: 100%;
-        justify-content: center;
-        min-height: 46px;
+        min-height: 44px;
     }
 }

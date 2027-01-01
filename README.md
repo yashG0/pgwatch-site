@@ -45,7 +45,17 @@ Then open <http://localhost:8000>.
 
 **Release version.** Update the `v1.3.1` chip in the hero of `index.html` when you ship a new release.
 
-**Screenshots.** Replace the files in `assets/ss/` and keep the names. The hero uses `03.png` in light mode and `02.png` in dark mode. The gallery uses all three. Update the `width` and `height` attributes if the image size changes.
+**Screenshots.** Replace the files in `assets/ss/` and update the tab `data-dark` / `data-light` attributes in `index.html`. Recommended naming for all five workflow tabs:
+
+- `assets/ss/editor-dark.png` / `assets/ss/editor-light.png` (or `editor.png`)
+- `assets/ss/explain-dark.png` / `assets/ss/explain-light.png` (or `explain.png`)
+- `assets/ss/sessions-dark.png` / `assets/ss/sessions-light.png` (or `sessions.png`)
+- `assets/ss/performance-dark.png` / `assets/ss/performance-light.png` (or `performance.png`)
+- `assets/ss/connect-dark.png` / `assets/ss/connect-light.png` (or `connect.png`)
+
+The showcase container keeps a fixed `1920 / 1048` aspect ratio to avoid layout shifts across tabs.
+
+**Optional hero demo clip.** Record a silent 10–15 s workflow clip (run query → open EXPLAIN plan → expand node → view Sessions & Locks), save it as `assets/demo/pgwatch-demo.webm` and `assets/demo/pgwatch-demo.mp4`, and uncomment the `<video>` block inside `<figure class="window hero-media">` in `index.html`. Visitors with `prefers-reduced-motion: reduce` automatically stay on the static screenshot fallback.
 
 **Colours and spacing.** Everything is driven by CSS custom properties at the top of `styles.css`. There are no hard-coded colours in the components apart from the terminal block.
 
