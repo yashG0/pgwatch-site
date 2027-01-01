@@ -141,6 +141,27 @@ if (menuBtn && links) {
 }
 
 /* Scroll-spy for in-page nav and docs topic chips */
+const navAnchors = $$('.nav-links > a[href^="#"]');
+if (navAnchors.length) {
+  navAnchors.forEach((a) =>
+    a.addEventListener("click", () => {
+      navAnchors.forEach((x) => x.removeAttribute("aria-current"));
+      a.setAttribute("aria-current", "location");
+    }),
+  );
+  const hero = $(".hero");
+  if (hero && "IntersectionObserver" in window) {
+    new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          navAnchors.forEach((a) => a.removeAttribute("aria-current"));
+        }
+      },
+      { rootMargin: "-10% 0px -65% 0px" },
+    ).observe(hero);
+  }
+}
+
 function observeNavLinks(anchors, activeFn) {
   if (!anchors.length || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver(
@@ -151,16 +172,17 @@ function observeNavLinks(anchors, activeFn) {
           activeFn(a, a.getAttribute("href") === "#" + en.target.id),
         );
       }),
-    { rootMargin: "-40% 0px -55% 0px" },
+    { rootMargin: "-15% 0px -70% 0px" },
   );
   anchors.forEach((a) => {
     const s = $(a.getAttribute("href"));
     if (s) io.observe(s);
   });
 }
-observeNavLinks($$('.nav-links > a[href^="#"]'), (a, on) =>
-  a.toggleAttribute("aria-current", on),
-);
+observeNavLinks(navAnchors, (a, on) => {
+  if (on) a.setAttribute("aria-current", "location");
+  else a.removeAttribute("aria-current");
+});
 observeNavLinks($$('.topic-nav a[href^="#"]'), (a, on) =>
   a.classList.toggle("is-active", on),
 );
