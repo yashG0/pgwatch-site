@@ -183,9 +183,7 @@
                         </button>
                         <a
                             class="btn btn-suggested"
-                            href="https://github.com/yashG0/pgwatch/releases"
-                            target="_blank"
-                            rel="noreferrer"
+                            href="#install"
                             >Get PgWatch</a
                         >
                     </div>
@@ -235,9 +233,7 @@
                         <div class="actions">
                             <a
                                 class="btn btn-suggested btn-lg"
-                                href="https://github.com/yashG0/pgwatch/releases"
-                                target="_blank"
-                                rel="noreferrer"
+                                href="#install"
                             >
                                 <svg
                                     class="icon"
@@ -1226,175 +1222,348 @@
             </section>
 
             <section class="section alt" id="install">
-                <div class="container split">
-                    <div>
-                        <h2>Build it on Linux</h2>
+                <div class="container">
+                    <div class="heading heading-center">
+                        <h2>Get PgWatch 1.3.4</h2>
                         <p>
-                            PgWatch builds with Meson and Cargo. Download a
-                            release binary, or compile directly from source.
+                            Download a prebuilt Linux package directly, or build
+                            from source with Meson and Cargo.
                         </p>
-                        <p class="req">
-                            Install the system build dependencies for your
-                            distribution before running
-                            <code>meson setup</code>.
-                        </p>
-                        <div class="install-links">
+                    </div>
+
+                    <div class="download-shell">
+                        <div class="toggle-wrap download-tabs-wrap">
+                            <div
+                                class="toggle-group download-tabs"
+                                role="tablist"
+                                aria-label="Download method"
+                            >
+                                <button
+                                    class="dl-tab"
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="true"
+                                    aria-controls="dl-flatpak"
+                                >
+                                    Flatpak
+                                </button>
+                                <button
+                                    class="dl-tab"
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="false"
+                                    tabindex="-1"
+                                    aria-controls="dl-appimage"
+                                >
+                                    AppImage
+                                </button>
+                                <button
+                                    class="dl-tab"
+                                    type="button"
+                                    role="tab"
+                                    aria-selected="false"
+                                    tabindex="-1"
+                                    aria-controls="dl-source"
+                                >
+                                    Build from source
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Flatpak direct download -->
+                        <div class="dl-panel" id="dl-flatpak" role="tabpanel">
+                            <div class="dl-card">
+                                <div class="dl-card-head">
+                                    <div>
+                                        <h3>Flatpak bundle</h3>
+                                        <p class="dl-sub">
+                                            Sandboxed GNOME 51 runtime with
+                                            automatic Secret Service keyring
+                                            integration.
+                                        </p>
+                                    </div>
+                                    <a
+                                        class="btn btn-suggested btn-lg"
+                                        href="https://github.com/yashG0/pgwatch/releases/download/v1.3.4/PgWatch-1.3.4-x86_64.flatpak"
+                                        download
+                                    >
+                                        <svg
+                                            class="icon"
+                                            aria-hidden="true"
+                                            focusable="false"
+                                        >
+                                            <use href="#icon-download"></use>
+                                        </svg>
+                                        Download .flatpak &middot; 2.6 MB
+                                    </a>
+                                </div>
+                                <div class="dl-meta">
+                                    <span>x86_64 &middot; v1.3.4</span>
+                                    <span class="dl-hash">
+                                        SHA-256:
+                                        <code id="hash-flatpak"
+                                            >b7d41e53ffd8dcc688c66f20c443c06664d232e3a026ec21f4e3f054a79c28da</code
+                                        >
+                                        <button
+                                            class="dl-copy-link"
+                                            type="button"
+                                            data-copy-target="#hash-flatpak"
+                                            data-copy-label="Flatpak SHA-256 copied"
+                                        >
+                                            Copy
+                                        </button>
+                                    </span>
+                                </div>
+                                <div class="terminal dl-terminal">
+                                    <div class="terminal-bar">
+                                        <span>Install &amp; run</span>
+                                        <button
+                                            class="copy-btn"
+                                            type="button"
+                                            data-copy-target="#cmd-flatpak-install"
+                                            data-copy-label="Flatpak commands copied"
+                                        >
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <div class="terminal-body">
+                                        <code id="cmd-flatpak-install"
+                                            >flatpak install --user PgWatch-1.3.4-x86_64.flatpak
+flatpak run me.yashgaurkar.PgWatch</code
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AppImage direct download -->
+                        <div
+                            class="dl-panel"
+                            id="dl-appimage"
+                            role="tabpanel"
+                            hidden
+                        >
+                            <div class="dl-card">
+                                <div class="dl-card-head">
+                                    <div>
+                                        <h3>AppImage</h3>
+                                        <p class="dl-sub">
+                                            Portable single-file executable. No
+                                            package manager or root privileges
+                                            required.
+                                        </p>
+                                    </div>
+                                    <a
+                                        class="btn btn-suggested btn-lg"
+                                        href="https://github.com/yashG0/pgwatch/releases/download/v1.3.4/PgWatch-1.3.4-x86_64.AppImage"
+                                        download
+                                    >
+                                        <svg
+                                            class="icon"
+                                            aria-hidden="true"
+                                            focusable="false"
+                                        >
+                                            <use href="#icon-download"></use>
+                                        </svg>
+                                        Download .AppImage &middot; 22 MB
+                                    </a>
+                                </div>
+                                <div class="dl-meta">
+                                    <span>x86_64 &middot; v1.3.4</span>
+                                    <span class="dl-hash">
+                                        SHA-256:
+                                        <code id="hash-appimage"
+                                            >f9fd051ce046eb8ed40640cd4e3e76d19ed68bda3595a1d41d19124e4b7ba5ea</code
+                                        >
+                                        <button
+                                            class="dl-copy-link"
+                                            type="button"
+                                            data-copy-target="#hash-appimage"
+                                            data-copy-label="AppImage SHA-256 copied"
+                                        >
+                                            Copy
+                                        </button>
+                                    </span>
+                                </div>
+                                <div class="terminal dl-terminal">
+                                    <div class="terminal-bar">
+                                        <span>Make executable &amp; run</span>
+                                        <button
+                                            class="copy-btn"
+                                            type="button"
+                                            data-copy-target="#cmd-appimage-run"
+                                            data-copy-label="AppImage commands copied"
+                                        >
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <div class="terminal-body">
+                                        <code id="cmd-appimage-run"
+                                            >chmod +x PgWatch-1.3.4-x86_64.AppImage
+./PgWatch-1.3.4-x86_64.AppImage</code
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Build from source -->
+                        <div
+                            class="dl-panel"
+                            id="dl-source"
+                            role="tabpanel"
+                            hidden
+                        >
+                            <div class="install-col">
+                                <div class="deps-box">
+                                    <div class="deps-header">
+                                        <span class="deps-label"
+                                            >System dependencies</span
+                                        >
+                                        <div
+                                            class="deps-tabs"
+                                            role="tablist"
+                                            aria-label="Linux distribution"
+                                        >
+                                            <button
+                                                class="deps-tab"
+                                                type="button"
+                                                role="tab"
+                                                aria-selected="true"
+                                                aria-controls="dep-fedora"
+                                            >
+                                                Fedora
+                                            </button>
+                                            <button
+                                                class="deps-tab"
+                                                type="button"
+                                                role="tab"
+                                                aria-selected="false"
+                                                tabindex="-1"
+                                                aria-controls="dep-debian"
+                                            >
+                                                Debian / Ubuntu
+                                            </button>
+                                            <button
+                                                class="deps-tab"
+                                                type="button"
+                                                role="tab"
+                                                aria-selected="false"
+                                                tabindex="-1"
+                                                aria-controls="dep-arch"
+                                            >
+                                                Arch
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="deps-panel"
+                                        id="dep-fedora"
+                                        role="tabpanel"
+                                    >
+                                        <code id="cmd-fedora"
+                                            >sudo dnf install rust cargo meson ninja-build gcc pkgconf-pkg-config gtk4-devel libadwaita-devel gtksourceview5-devel openssl-devel gettext</code
+                                        >
+                                        <button
+                                            class="btn copy-inline"
+                                            type="button"
+                                            data-copy-target="#cmd-fedora"
+                                            data-copy-label="Fedora command copied"
+                                        >
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <div
+                                        class="deps-panel"
+                                        id="dep-debian"
+                                        role="tabpanel"
+                                        hidden
+                                    >
+                                        <code id="cmd-debian"
+                                            >sudo apt install cargo rustc meson ninja-build build-essential pkg-config libgtk-4-dev libadwaita-1-dev libgtksourceview-5-dev libssl-dev gettext</code
+                                        >
+                                        <button
+                                            class="btn copy-inline"
+                                            type="button"
+                                            data-copy-target="#cmd-debian"
+                                            data-copy-label="Debian/Ubuntu command copied"
+                                        >
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <div
+                                        class="deps-panel"
+                                        id="dep-arch"
+                                        role="tabpanel"
+                                        hidden
+                                    >
+                                        <code id="cmd-arch"
+                                            >sudo pacman -S rust meson ninja base-devel pkgconf gtk4 libadwaita gtksourceview5 openssl gettext</code
+                                        >
+                                        <button
+                                            class="btn copy-inline"
+                                            type="button"
+                                            data-copy-target="#cmd-arch"
+                                            data-copy-label="Arch command copied"
+                                        >
+                                            Copy
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="terminal">
+                                    <div class="terminal-bar">
+                                        <span>Build from source</span>
+                                        <button
+                                            class="copy-btn"
+                                            type="button"
+                                            data-copy="git clone https://github.com/yashG0/pgwatch.git && cd pgwatch && meson setup _build --buildtype=release && meson compile -C _build"
+                                            data-copy-label="Build commands copied"
+                                        >
+                                            Copy
+                                        </button>
+                                    </div>
+                                    <div class="terminal-body">
+                                        <div>
+                                            <i>$</i>git clone
+                                            https://github.com/yashG0/pgwatch.git
+                                        </div>
+                                        <div><i>$</i>cd pgwatch</div>
+                                        <div>
+                                            <i>$</i>meson setup _build
+                                            --buildtype=release
+                                        </div>
+                                        <div><i>$</i>meson compile -C _build</div>
+                                        <div class="c">
+                                            # run it, or install system-wide
+                                        </div>
+                                        <div><i>$</i>_build/src/pgwatch</div>
+                                        <div>
+                                            <i>$</i>sudo meson install -C _build
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="install-meta-links install-meta-center">
                             <a
-                                class="btn btn-suggested"
                                 href="https://github.com/yashG0/pgwatch/releases"
                                 target="_blank"
                                 rel="noreferrer"
-                                >View releases</a
+                                >All releases &amp; changelog</a
                             >
+                            <span aria-hidden="true">&middot;</span>
                             <a
-                                class="btn"
                                 href="https://github.com/yashG0/pgwatch#readme"
                                 target="_blank"
                                 rel="noreferrer"
-                            >
-                                <svg
-                                    class="icon"
-                                    aria-hidden="true"
-                                    focusable="false"
-                                >
-                                    <use href="#icon-book-open"></use>
-                                </svg>
-                                README
-                            </a>
-                        </div>
-                        <div class="install-meta-links">
-                            <a
-                                href="https://github.com/yashG0/pgwatch/releases"
-                                target="_blank"
-                                rel="noreferrer"
-                                >Releases &amp; changelog</a
+                                >README</a
                             >
                             <span aria-hidden="true">&middot;</span>
                             <a href="docs/troubleshooting.html"
                                 >Troubleshooting guide</a
                             >
-                        </div>
-                    </div>
-
-                    <div class="install-col">
-                        <div class="deps-box">
-                            <div class="deps-header">
-                                <span class="deps-label"
-                                    >System dependencies</span
-                                >
-                                <div
-                                    class="deps-tabs"
-                                    role="tablist"
-                                    aria-label="Linux distribution"
-                                >
-                                    <button
-                                        class="deps-tab"
-                                        type="button"
-                                        role="tab"
-                                        aria-selected="true"
-                                        aria-controls="dep-fedora"
-                                    >
-                                        Fedora
-                                    </button>
-                                    <button
-                                        class="deps-tab"
-                                        type="button"
-                                        role="tab"
-                                        aria-selected="false"
-                                        tabindex="-1"
-                                        aria-controls="dep-debian"
-                                    >
-                                        Debian / Ubuntu
-                                    </button>
-                                    <button
-                                        class="deps-tab"
-                                        type="button"
-                                        role="tab"
-                                        aria-selected="false"
-                                        tabindex="-1"
-                                        aria-controls="dep-arch"
-                                    >
-                                        Arch
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="deps-panel" id="dep-fedora" role="tabpanel">
-                                <code id="cmd-fedora"
-                                    >sudo dnf install rust cargo meson ninja-build gcc pkgconf-pkg-config gtk4-devel libadwaita-devel gtksourceview5-devel openssl-devel gettext</code
-                                >
-                                <button
-                                    class="btn copy-inline"
-                                    type="button"
-                                    data-copy-target="#cmd-fedora"
-                                    data-copy-label="Fedora command copied"
-                                >
-                                    Copy
-                                </button>
-                            </div>
-                            <div
-                                class="deps-panel"
-                                id="dep-debian"
-                                role="tabpanel"
-                                hidden
-                            >
-                                <code id="cmd-debian"
-                                    >sudo apt install cargo rustc meson ninja-build build-essential pkg-config libgtk-4-dev libadwaita-1-dev libgtksourceview-5-dev libssl-dev gettext</code
-                                >
-                                <button
-                                    class="btn copy-inline"
-                                    type="button"
-                                    data-copy-target="#cmd-debian"
-                                    data-copy-label="Debian/Ubuntu command copied"
-                                >
-                                    Copy
-                                </button>
-                            </div>
-                            <div
-                                class="deps-panel"
-                                id="dep-arch"
-                                role="tabpanel"
-                                hidden
-                            >
-                                <code id="cmd-arch"
-                                    >sudo pacman -S rust meson ninja base-devel pkgconf gtk4 libadwaita gtksourceview5 openssl gettext</code
-                                >
-                                <button
-                                    class="btn copy-inline"
-                                    type="button"
-                                    data-copy-target="#cmd-arch"
-                                    data-copy-label="Arch command copied"
-                                >
-                                    Copy
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="terminal">
-                            <div class="terminal-bar">
-                                <span>Build from source</span>
-                                <button
-                                    class="copy-btn"
-                                    type="button"
-                                    data-copy="git clone https://github.com/yashG0/pgwatch.git && cd pgwatch && meson setup _build && meson compile -C _build"
-                                    data-copy-label="Build commands copied"
-                                >
-                                    Copy
-                                </button>
-                            </div>
-                            <div class="terminal-body">
-                                <div>
-                                    <i>$</i>git clone
-                                    https://github.com/yashG0/pgwatch.git
-                                </div>
-                                <div><i>$</i>cd pgwatch</div>
-                                <div><i>$</i>meson setup _build</div>
-                                <div><i>$</i>meson compile -C _build</div>
-                                <div class="c">
-                                    # run it, or install system-wide
-                                </div>
-                                <div><i>$</i>_build/src/pgwatch</div>
-                                <div><i>$</i>sudo meson install -C _build</div>
-                            </div>
                         </div>
                     </div>
                 </div>

@@ -802,6 +802,145 @@ pre {
 }
 
 /* Install section */
+/* Install / Direct download switcher */
+.download-shell {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.download-tabs-wrap {
+    margin-bottom: 20px;
+}
+
+.dl-tab {
+    padding: 6px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--dim);
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        background 0.14s,
+        color 0.14s;
+}
+
+.dl-tab:hover {
+    color: var(--fg);
+}
+
+.dl-tab[aria-selected="true"] {
+    background: var(--card-bg);
+    color: var(--fg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+[data-scheme="dark"] .dl-tab[aria-selected="true"] {
+    background: #323238;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.dl-panel[hidden] {
+    display: none;
+}
+
+.dl-card {
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    background: var(--card-bg);
+    overflow: hidden;
+}
+
+.alt .dl-card {
+    background: var(--window-bg);
+}
+
+.dl-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 22px;
+    flex-wrap: wrap;
+}
+
+.dl-card-head h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.dl-sub {
+    margin-top: 4px;
+    max-width: 44ch;
+    font-size: 14px;
+    color: var(--dim);
+    line-height: 1.5;
+}
+
+.dl-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+    flex-wrap: wrap;
+    padding: 10px 22px;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.dl-hash {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.dl-hash code {
+    font-size: 11.5px;
+    max-width: 24ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dl-copy-link {
+    border: 0;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--accent-color);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dl-copy-link:hover {
+    background: var(--accent-tint);
+}
+
+.dl-terminal {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.dl-terminal .terminal-body code {
+    display: block;
+    white-space: pre;
+    line-height: 1.75;
+}
+
+.install-meta-center {
+    justify-content: center;
+    margin-top: 20px;
+}
+
 .install-col {
     display: flex;
     flex-direction: column;
@@ -1316,6 +1455,17 @@ kbd {
     }
     .install-links .btn {
         min-height: 44px;
+    }
+    .dl-card-head {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+    }
+    .dl-meta {
+        padding: 10px 18px;
+    }
+    .dl-hash code {
+        max-width: 18ch;
     }
     .footer-inner {
         flex-direction: column;

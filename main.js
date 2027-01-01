@@ -165,6 +165,33 @@ observeNavLinks($$('.topic-nav a[href^="#"]'), (a, on) =>
   a.classList.toggle("is-active", on),
 );
 
+/* Download method tabs (#install: Flatpak / AppImage / Source) */
+const dlTabs = $$(".dl-tab");
+function pickDl(tab, focus) {
+  dlTabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    const panel = $(`#${t.getAttribute("aria-controls")}`);
+    if (panel) panel.hidden = !on;
+  });
+  if (focus) tab.focus();
+}
+dlTabs.forEach((t, i) => {
+  t.addEventListener("click", () => pickDl(t));
+  t.addEventListener("keydown", (e) => {
+    const k = {
+      ArrowRight: i + 1,
+      ArrowLeft: i - 1,
+      Home: 0,
+      End: dlTabs.length - 1,
+    }[e.key];
+    if (k === undefined) return;
+    e.preventDefault();
+    pickDl(dlTabs[(k + dlTabs.length) % dlTabs.length], true);
+  });
+});
+
 /* Distro dependency tabs (#install) */
 const depTabs = $$(".deps-tab");
 function pickDep(tab, focus) {
