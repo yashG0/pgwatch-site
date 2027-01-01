@@ -145,7 +145,8 @@ const navAnchors = $$('.nav-links > a[href^="#"]');
 if (navAnchors.length) {
   const navSections = navAnchors
     .map((a) => ({ a, el: $(a.getAttribute("href")) }))
-    .filter((item) => item.el);
+    .filter((item) => item.el)
+    .sort((x, y) => x.el.offsetTop - y.el.offsetTop);
 
   const setActiveNav = (targetAnchor) => {
     navAnchors.forEach((a) => {

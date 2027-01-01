@@ -1724,7 +1724,7 @@ kbd {
     }
 }
 
-@media (max-width: 880px) {
+@media (max-width: 960px) {
     .btn.menu-toggle {
         display: inline-flex;
     }
