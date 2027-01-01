@@ -23,11 +23,11 @@
     --code-fg: #e8eaef;
     --code-muted: #989ca8;
     --code-border: rgba(15, 23, 42, 0.16);
-    --accent-bg: #3584e4;
+    --accent-bg: #1c71d8;
     --accent-fg: #ffffff;
-    --accent-color: color-mix(in srgb, var(--accent-bg) 82%, #000000);
+    --accent-color: #1a5fb4;
     --accent-tint: color-mix(in srgb, var(--accent-bg) 10%, transparent);
-    --accent-border: color-mix(in srgb, var(--accent-bg) 55%, var(--border));
+    --accent-border: color-mix(in srgb, var(--accent-bg) 52%, var(--border));
     --success: #26a269;
     --warning: #b58900;
     --r: 10px;
@@ -66,37 +66,12 @@
     --code-fg: #e8eaef;
     --code-muted: #9397a3;
     --code-border: rgba(255, 255, 255, 0.11);
-    --accent-color: color-mix(in srgb, var(--accent-bg) 58%, #ffffff);
+    --accent-color: #62a0ea;
     --accent-tint: color-mix(in srgb, var(--accent-bg) 16%, transparent);
     --accent-border: color-mix(in srgb, var(--accent-bg) 62%, transparent);
     --success: #8ff0a4;
     --warning: #e5a50a;
     color-scheme: dark;
-}
-
-[data-accent="teal"] {
-    --accent-bg: #2190a4;
-}
-[data-accent="green"] {
-    --accent-bg: #3a944a;
-}
-[data-accent="yellow"] {
-    --accent-bg: #c88800;
-}
-[data-accent="orange"] {
-    --accent-bg: #ed5b00;
-}
-[data-accent="red"] {
-    --accent-bg: #e62d42;
-}
-[data-accent="pink"] {
-    --accent-bg: #d56199;
-}
-[data-accent="purple"] {
-    --accent-bg: #9141ac;
-}
-[data-accent="slate"] {
-    --accent-bg: #6f8396;
 }
 
 * {
@@ -345,66 +320,6 @@ pre {
     padding: 0 22px;
     border-radius: var(--r-sm);
     font-size: 14.5px;
-}
-
-/* Accent popover */
-.popover-wrap {
-    position: relative;
-}
-
-.popover {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 8px);
-    z-index: 60;
-    padding: 14px;
-    border: 1px solid var(--border);
-    border-radius: var(--r);
-    background: var(--view-bg);
-    box-shadow: var(--shadow);
-    width: 208px;
-}
-
-.popover[hidden] {
-    display: none;
-}
-
-.popover h2 {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
-.swatches {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-}
-
-.swatch {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 0;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    color: #ffffff;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16);
-}
-
-.swatch .icon {
-    width: 14px;
-    height: 14px;
-    stroke-width: 3;
-    opacity: 0;
-}
-
-.swatch[aria-checked="true"] .icon {
-    opacity: 1;
 }
 
 /* Hero */

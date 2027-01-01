@@ -115,64 +115,6 @@ $$("[data-theme-toggle]").forEach((b) =>
 );
 dark.addEventListener?.("change", () => mode === "system" && applyTheme());
 
-/* Accent colour (GNOME accent palette) */
-const accents = {
-  blue: "#3584e4",
-  teal: "#2190a4",
-  green: "#3a944a",
-  yellow: "#c88800",
-  orange: "#ed5b00",
-  red: "#e62d42",
-  pink: "#d56199",
-  purple: "#9141ac",
-  slate: "#6f8396",
-};
-let accent = accents[store.get("pgwatch-accent")]
-  ? store.get("pgwatch-accent")
-  : "blue";
-const pop = $("[data-accent-popover]"),
-  accBtn = $("[data-accent-toggle]");
-function applyAccent() {
-  if (accent === "blue") root.removeAttribute("data-accent");
-  else root.dataset.accent = accent;
-  $$(".swatch").forEach((s) =>
-    s.setAttribute("aria-checked", String(s.dataset.accent === accent)),
-  );
-}
-if (pop) {
-  $(".swatches", pop).innerHTML = Object.entries(accents)
-    .map(
-      ([n, c]) =>
-        `<button class="swatch" type="button" role="radio" data-accent="${n}" aria-label="${n}" title="${n}" style="background:${c}"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></button>`,
-    )
-    .join("");
-  $$(".swatch", pop).forEach((s) =>
-    s.addEventListener("click", () => {
-      accent = s.dataset.accent;
-      store.set("pgwatch-accent", accent);
-      applyAccent();
-    }),
-  );
-  const setPop = (open) => {
-    pop.hidden = !open;
-    accBtn.setAttribute("aria-expanded", String(open));
-  };
-  accBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    setPop(pop.hidden);
-  });
-  document.addEventListener("click", (e) => {
-    if (!pop.hidden && !pop.contains(e.target)) setPop(false);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !pop.hidden) {
-      setPop(false);
-      accBtn.focus();
-    }
-  });
-}
-applyAccent();
-
 /* Mobile menu */
 const menuBtn = $(".menu-toggle"),
   links = $(".nav-links");
